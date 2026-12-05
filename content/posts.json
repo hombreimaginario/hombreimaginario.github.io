@@ -1,0 +1,213 @@
+[
+  {
+    "slug": "tiger-road-md-day-one",
+    "date": "2026-10-03",
+    "title": "Tiger Road MD: day one",
+    "summary": "Starting a Mega Drive port of Capcom's Tiger Road by running the arcade's own 68000 code on the console.",
+    "platforms": [
+      "mega-drive"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-md-statue.png",
+    "cover_pixel": true,
+    "cover_alt": "Tiger Road on the Mega Drive: the hero swings an axe in a pink-walled hall beside a giant stone statue wrapped in snakes, while soldiers attack."
+  },
+  {
+    "slug": "tiger-road-ng-day-one",
+    "date": "2026-10-04",
+    "title": "Tiger Road NG: day one",
+    "summary": "A second Tiger Road port, this time to the Neo Geo: the same arcade code, with backgrounds rebuilt from sprites and the music adapted to a different sound chip.",
+    "platforms": [
+      "neo-geo"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-ng-day-one-01.png",
+    "cover_pixel": true,
+    "cover_alt": "Tiger Road on the Neo Geo: the PRESS START screen, with the hero and an ogre-like enemy in a ruined stone room."
+  },
+  {
+    "slug": "cruisn-usa-dc-first-days",
+    "date": "2026-10-07",
+    "title": "Cruis'n USA DC: the arcade, not the N64",
+    "summary": "Bringing the original arcade Cruis'n USA to the Dreamcast, starting from the arcade code rather than the Nintendo 64 version, and finding out the hardware gap is wider than I thought.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "cruisn-usa",
+    "cover": "/img/2026/cruisn-usa-dc-golden-gate.png",
+    "cover_alt": "Cruis'n USA on the Dreamcast: a silver car approaches the Golden Gate Bridge past road barriers, palm trees and a cypress."
+  },
+  {
+    "slug": "shadow-warrior-dc-first-days",
+    "date": "2026-10-06",
+    "title": "Shadow Warrior DC: the console version it never had",
+    "summary": "A fan port of 3D Realms' 1997 Build engine shooter to the Dreamcast, starting from the released source code and its portable JFShadowWarrior version.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "shadow-warrior",
+    "cover": "/img/2026/shadow-warrior-dc-title.png",
+    "cover_alt": "Shadow Warrior on the Dreamcast: the red title menu with New Game, Load Game, Save Game, Options and Credits over a yin-yang symbol."
+  },
+  {
+    "slug": "cruisn-usa-dc-progress-report",
+    "date": "2026-10-18",
+    "title": "Cruis'n USA DC: progress report",
+    "summary": "A few weeks into the Dreamcast port of the arcade Cruis'n USA: how the V-Unit code gets onto the console, the problems solved along the way, the extras, and where performance stands.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "cruisn-usa",
+    "cover": "/img/2026/cruisn-usa-dc-redwoods.png",
+    "cover_alt": "Cruis'n USA on the Dreamcast: a red sports car drives off-road past tree stumps towards a redwood forest, in 10th place."
+  },
+  {
+    "slug": "shadow-warrior-dc-two-weeks",
+    "date": "2026-10-19",
+    "title": "Shadow Warrior DC: two weeks in",
+    "summary": "Two weeks of Shadow Warrior on the Dreamcast: fewer pauses for disc reads, saves that fit on a VMU, music that picks up where it left off, VGA output and a hand-drawn logo on the VMU.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "shadow-warrior",
+    "cover": "/img/2026/shadow-warrior-dc-boat.png",
+    "cover_pixel": true,
+    "cover_alt": "Shadow Warrior on the Dreamcast: Lo Wang holds a katana on a wooden boat crossing water between rock walls, a medkit at his feet."
+  },
+  {
+    "slug": "cruisn-usa-dc-arcade-edition",
+    "date": "2026-11-05",
+    "title": "Cruis'n USA DC: Arcade Edition",
+    "summary": "Almost there: the arcade Cruis'n USA running natively on the Dreamcast, now at full arcade speed on real hardware. Here's what it adds over the original.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "cruisn-usa",
+    "cover": "/img/2026/cruisn-usa-dc-la-freeway.png",
+    "cover_alt": "Cruis'n USA on the Dreamcast: a bronze 1960s sports car kicks up dust on the grassy verge of the LA freeway, past palm trees and a hillside house."
+  },
+  {
+    "slug": "shadow-warrior-dc-30th-anniversary-edition",
+    "date": "2026-11-10",
+    "title": "Shadow Warrior DC: 30th Anniversary Edition",
+    "summary": "The Dreamcast port of Shadow Warrior becomes the 30th Anniversary Edition: both official expansions built in, a new start-up screen, fewer disc reads during play and a new Performance Mode.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "shadow-warrior",
+    "cover": "/img/2026/shadow-warrior-dc-flash-bomb.png",
+    "cover_pixel": true,
+    "cover_alt": "Shadow Warrior on the Dreamcast: Lo Wang holds a minigun in a wooden building as a Flash Bomb pickup message appears on screen."
+  },
+  {
+    "slug": "karnov-md-first-weeks",
+    "date": "2026-11-10",
+    "title": "Karnov MD: the simpler one?",
+    "summary": "Partly because it looked easier to adapt than Tiger Road, partly because an unofficial Neo Geo version exists, a few days ago I started porting Data East's Karnov to the Mega Drive. Here's where it stands.",
+    "platforms": [
+      "mega-drive"
+    ],
+    "project": "karnov",
+    "cover": "/img/2026/karnov-md-stage-climb.png",
+    "cover_alt": "Karnov on the Mega Drive: Karnov stands among stone ruins between two tall buildings, with the item bar at the top of the screen."
+  },
+  {
+    "slug": "tiger-road-md-two-weeks",
+    "date": "2026-10-17",
+    "title": "Tiger Road MD: two weeks of polish",
+    "summary": "Two weeks after the first post, the Mega Drive port of Tiger Road has steadier colours, fewer flickering sprites, better sound on real hardware and a proper attract mode.",
+    "platforms": [
+      "mega-drive"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-md-horse.png",
+    "cover_alt": "Tiger Road on the Mega Drive: the hero rides a horse through a dark forest at night, with a stormy sky and distant mountains."
+  },
+  {
+    "slug": "tiger-road-md-languages-stereo",
+    "date": "2026-11-06",
+    "title": "Tiger Road MD: three languages and stereo",
+    "summary": "The Mega Drive port of Tiger Road now speaks Japanese, corrected English and Spanish, plays its music in stereo, and makes a few cuts where the console can't keep up with the arcade.",
+    "platforms": [
+      "mega-drive"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-md-twins.png",
+    "cover_alt": "Tiger Road on the Mega Drive: the hero, with an axe, faces two giant green-armoured twin bosses in front of painted warrior portraits."
+  },
+  {
+    "slug": "tiger-road-saturn-dreamcast",
+    "date": "2026-11-07",
+    "title": "Tiger Road: Sega Saturn and Dreamcast",
+    "summary": "The plan was always to reuse the analysis and breakdown of the original arcade to bring Capcom's classic to the Mega Drive's big sisters, for a port with no compromises.",
+    "platforms": [
+      "saturn",
+      "dreamcast"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-lee-wong.webp",
+    "cover_alt": "Tiger Road artwork: Lee Wong, the bald young warrior monk, crouches with his weapon drawn next to a tiger."
+  },
+  {
+    "slug": "tiger-road-md-v1-2",
+    "date": "2026-11-17",
+    "title": "Tiger Road MD: ten days of testing, up to V1.2",
+    "summary": "Several nights of fixes and cuts made by hand, room by room, so Tiger Road runs better on a real Mega Drive. This is where V1.2 came from.",
+    "platforms": [
+      "mega-drive"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-md-v1-2-01.png",
+    "cover_alt": "Tiger Road on the Mega Drive: Lee Wong, axe in hand, at the steps of a red palace."
+  },
+  {
+    "slug": "karnov-md-crowded-sea",
+    "date": "2026-11-18",
+    "title": "Karnov MD: too many fish",
+    "summary": "Slowdown and flicker in the Karnov port when the screen fills up, and what I've done about them so far.",
+    "platforms": [
+      "mega-drive"
+    ],
+    "project": "karnov",
+    "cover": "/img/2026/karnov-md-stage-3.png",
+    "cover_alt": "Karnov on the Mega Drive: Karnov climbs a tall golden pole among grey rock spires in stage 3, with birds and fireballs around him."
+  },
+  {
+    "slug": "tiger-road-saturn-dreamcast-out-now",
+    "date": "2026-11-21",
+    "title": "Tiger Road for Saturn and Dreamcast is out now!",
+    "summary": "After a last round of tests and fixes, the Saturn and Dreamcast versions of Tiger Road are finished, and you can build your disc image from the arcade ROM sets you own.",
+    "platforms": [
+      "saturn",
+      "dreamcast"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-ss-dc-armors.png",
+    "cover_alt": "Tiger Road: Lee Wong with his axe in a wooden hall full of spears, between two armoured soldiers on shelves."
+  },
+  {
+    "slug": "cruisn-usa-dc-finish-line",
+    "date": "2026-11-26",
+    "title": "Cruis'n USA DC: nearly at the finish line",
+    "summary": "Louder music, a livelier attract mode and a few more frames per second on real hardware. The port is close to done.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "cruisn-usa",
+    "cover": "/img/2026/cruisn-usa-dc-beverly-hills.png",
+    "cover_alt": "Cruis'n USA on the Dreamcast: a green jeep drives past a white mansion and palm trees in Beverly Hills, in fifth place."
+  },
+  {
+    "slug": "shadow-warrior-dc-real-drives",
+    "date": "2026-12-04",
+    "title": "Shadow Warrior DC: faster on real drives",
+    "summary": "Fewer disc reads, a quicker Performance Mode and a lot of help from testers' videos. The port now runs better on real disc drives and on MODE, not just on GDEMU.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "shadow-warrior",
+    "cover": "/img/2026/shadow-warrior-dc-twin-dragon-07.png",
+    "cover_pixel": true,
+    "cover_alt": "Shadow Warrior on the Dreamcast: Lo Wang fires two Uzis down a dark grey corridor, with a lit window and red panels on the left."
+  }
+]

@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>hombreimaginario · retro works</title>
+<subtitle>Retro game ports and other retro works by hombreimaginario.</subtitle>
+<link href="https://hombreimaginario.com/feed.xml" rel="self"/>
+<link href="https://hombreimaginario.com/"/>
+<id>https://hombreimaginario.com/</id>
+<updated>2026-12-04T21:23:27Z</updated>
+<author><name>hombreimaginario</name></author>
+<entry>
+<title>Shadow Warrior DC: faster on real drives</title>
+<link href="https://hombreimaginario.com/posts/shadow-warrior-dc-real-drives/"/>
+<id>https://hombreimaginario.com/posts/shadow-warrior-dc-real-drives/</id>
+<published>2026-12-04T12:00:00Z</published>
+<updated>2026-12-04T12:00:00Z</updated>
+<summary>Fewer disc reads, a quicker Performance Mode and a lot of help from testers&#x27; videos. The port now runs better on real disc drives and on MODE, not just on GDEMU.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;Since the &lt;a href=&quot;https://hombreimaginario.com/posts/shadow-warrior-dc-30th-anniversary-edition/&quot;&gt;last post&lt;/a&gt;, most of the work has gone into something a GDEMU hides: how long it takes to read from the disc. A real GD-ROM drive and a MODE are much slower than a GDEMU, and Shadow Warrior reads a lot while you play: explosions, fire, debris, sounds, voices. On a slow drive, each of those reads is a stutter.&lt;/p&gt;
+&lt;p&gt;The testers&#x27; videos made all the difference. The test build shows a few counters on screen, so a video of a level tells me where the game stopped and what it was reading at that moment. One of them showed the same sounds being read back 855 times in a single level, 14 to 44 ms each. A sound pulled back from sound RAM was the first thing to be thrown out again. Now it stays in the cache like any other.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-start-dual-pistols.png&quot; alt=&quot;Shadow Warrior 30th Anniversary Edition start-up screen: Lo Wang in red and black with a gun in each hand, the game&#x27;s logo, &#x27;Original game by 3D Realms&#x27;, &#x27;Dreamcast port by hombreimaginario&#x27; and a note that the expansions Twin Dragon and Wanton Destruction are included.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;One of four random start-up screens made just for this port.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;I also sent a bot through the ten heaviest levels, stopping at 300 spots per map and counting reads. It found 44 to 75 reads per level, 90% of them effect tiles that no precache list named. They now load in the background while you play, whole tiles at a time and in disc order. The graphics are also stored packed in video RAM at about half the size, so even the biggest level fits. With a simulated 120 ms drive, the background loading of one of the heaviest levels finishes in about 45 seconds instead of several minutes, with a quarter of the drive requests.&lt;/p&gt;
+&lt;p&gt;Performance Mode draws the 3D view at half width and doubles each column. The doubling now reads four pixels at a time and builds the output in registers: about two instructions per pixel instead of five or six. The frame buffer is now aligned so the fast copy path kicks in.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-twin-dragon-11.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: Lo Wang fires an Uzi at a brick ramp under a blue neon sign, with orange leaves on the ground.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Last but not least, the menu headers now look the same across the whole game, and where a title or an option was too long, I adjusted the text size so it fits comfortably inside its menu.&lt;/p&gt;
+&lt;p&gt;As with &lt;a href=&quot;https://hombreimaginario.com/posts/cruisn-usa-dc-finish-line/&quot;&gt;Cruis&#x27;n USA&lt;/a&gt;, there are only a few things left on the list. The port should be out soon, most likely with a disc builder right here on the site, as with &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast-out-now/&quot;&gt;Tiger Road&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates!&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Cruis&#x27;n USA DC: nearly at the finish line</title>
+<link href="https://hombreimaginario.com/posts/cruisn-usa-dc-finish-line/"/>
+<id>https://hombreimaginario.com/posts/cruisn-usa-dc-finish-line/</id>
+<published>2026-11-26T12:00:00Z</published>
+<updated>2026-11-26T12:00:00Z</updated>
+<summary>Louder music, a livelier attract mode and a few more frames per second on real hardware. The port is close to done.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;Most of the work in the last few weeks came from playing the game over and over. The music, for a start, sounded far too quiet. Next to &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast-out-now/&quot;&gt;Tiger Road&lt;/a&gt; and &lt;a href=&quot;https://hombreimaginario.com/posts/shadow-warrior-dc-30th-anniversary-edition/&quot;&gt;Shadow Warrior&lt;/a&gt; it was 10 to 19 dB lower, because the sound bank was scaled to the loudest sound effect and the game runs at its factory volume, 200 out of 255. Race music is now 6 to 10 dB louder, and that factory setting counts as the maximum. Crashes had already been turned down 4.4 dB after a tester said they were too loud.&lt;/p&gt;
+&lt;p&gt;Attract mode was missing two things from the arcade: the 3D Midway logo between the high scores and the demo race, and the rotating car after it. The logo is made of flat-shaded polygons that the port was throwing away (long story short, I had screwed up). The car never showed up because the demo race lasted 30 seconds, the lighter tracks I use in the port run out of scenery after about 22, and the game&#x27;s watchdog restarted everything. On a real console that meant 48 seconds of frozen picture, as the same tester reported. The demo race now ends on a real-time clock. The logo spins for a couple of seconds, and the music starts with it and keeps playing through the race.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-chicago.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: a yellow school bus drives through the concrete tunnel of the Chicago stage, chasing a red car.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;In the &lt;a href=&quot;https://hombreimaginario.com/posts/cruisn-usa-dc-arcade-edition/&quot;&gt;last post&lt;/a&gt; I said attract mode picked its tracks at random. It turned out it didn&#x27;t quite: it chose from only three, and it always started with the same one, because the time since boot was almost identical every time the console was switched on. The draw now also uses the console clock, and the demo picks from six tracks (Arizona, US 101, Grand Canyon, Redwood Forest, Appalachia and Iowa), never the same one twice in a row. The rotating car is random too. In the arcade it always came in the same order.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-death-valley-police.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: a police car takes a curve on a desert road in Death Valley, with red mountains behind.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Menus are nicer with the d-pad. On the car and track screens, and when entering your initials, the selection no longer springs back to the centre when you let go, just like the arcade wheel. With the Dreamcast racing wheel, which has no X button, B now toggles the hidden cars and tracks and changes the radio station.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-la-freeway.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: a bronze sports car drives under a highway overpass in LA Freeway, in second place.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;There&#x27;s also another round of small performance work. A few more routines of the original program now run as native code, distant cars use simpler models, polygons smaller than a pixel are skipped, and the translated code takes about 840 KB less RAM.&lt;/p&gt;
+&lt;p&gt;Version 0.9.2 is now with the testers. There isn&#x27;t much left on my list, and I think the project is close to done. You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road for Saturn and Dreamcast is out now!</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast-out-now/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast-out-now/</id>
+<published>2026-11-21T12:00:00Z</published>
+<updated>2026-11-21T12:00:00Z</updated>
+<summary>After a last round of tests and fixes, the Saturn and Dreamcast versions of Tiger Road are finished, and you can build your disc image from the arcade ROM sets you own.</summary><category term="saturn"/><category term="dreamcast"/>
+<content type="html">&lt;p&gt;&lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast/&quot;&gt;Two weeks ago I wrote&lt;/a&gt; that the Saturn and Dreamcast versions had caught up with the Mega Drive one. Since then I&#x27;ve tested the Saturn version on a real console and brought over the fixes that made sense from the Mega Drive. Both versions are now finished.&lt;/p&gt;
+&lt;p&gt;On the Saturn, with a Saroo, most of what I had to check was fine: the countdown in the stage select, the boss battles, the bezels during the pause. Wong&#x27;s attack shout didn&#x27;t play, though, while the children in the intro did. The sound chip didn&#x27;t restart the channel when the voice was stopped and started again in the same frame, so now it starts one frame later. The extra life sound was very shrill and is now one step quieter.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ss-dc-twins.png&quot; alt=&quot;Tiger Road: Lee Wong runs towards the two green giants in front of the throne, with the boss energy bar at the top.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Some of &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-v1-2/&quot;&gt;last week&#x27;s Mega Drive bugs&lt;/a&gt; can&#x27;t happen here. For instance, the Dreamcast has no sprite limit to worry about: all 160 sprites in the arcade&#x27;s list go to the PowerVR.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ss-dc-crocodiles.png&quot; alt=&quot;Tiger Road: Lee Wong stands on a sinking stone head in the yellow crocodile room, with two crocodiles in the water below.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The Dreamcast version emulates the whole arcade board, and I wanted more margin in the heaviest rooms. The 68000 now takes 21 to 24% less time on average, mostly from handling RAM accesses directly and running some of the game&#x27;s loops in C in one go. The stereo sound cost almost 10 ms per frame in the worst room when the music doesn&#x27;t come from the CD. With the FM synthesis rewritten one operator at a time and a cheaper stereo mix, it&#x27;s down to about 8 ms, and the output is identical, byte for byte. Effects and voices are also 1.8 dB quieter in stereo, because next to the music they sounded too loud.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ss-dc-statues.png&quot; alt=&quot;Tiger Road: Lee Wong jumps at the golden statue in the level 2 mid-boss room, with a large demon statue behind.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Anyway. After a few test builds and tweaks, the boot screen now shows the version instead of the build date: V1.2 on both consoles. The Saturn build comes as a CUE/BIN, while the Dreamcast one comes as a folder with the GDI and its tracks, ready to copy to a GDEMU.&lt;/p&gt;
+&lt;p&gt;I can&#x27;t share Capcom&#x27;s ROMs, so there&#x27;s no disc to download. Instead, you can build your disc image from the Tiger Road arcade ROM sets you own.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-ss/&quot;&gt;Build your own Saturn disc here&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-dc/&quot;&gt;Build your own Dreamcast disc here&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Karnov MD: too many fish</title>
+<link href="https://hombreimaginario.com/posts/karnov-md-crowded-sea/"/>
+<id>https://hombreimaginario.com/posts/karnov-md-crowded-sea/</id>
+<published>2026-11-18T12:00:00Z</published>
+<updated>2026-11-18T12:00:00Z</updated>
+<summary>Slowdown and flicker in the Karnov port when the screen fills up, and what I&#x27;ve done about them so far.</summary><category term="mega-drive"/>
+<content type="html">&lt;p&gt;Karnov has had less of my time than Tiger Road lately. The continue screen now asks you to PRESS START BUTTON TO CONTINUE, and A, B or C speed up the countdown. On a real console, dots appeared whenever colours changed, because they were written while the picture was being drawn. Now they&#x27;re written only during the vertical blank. Most of the work, though, has been about slowdown and flicker.&lt;/p&gt;
+&lt;p&gt;On the arcade board the game has the 68000 to itself. On the Mega Drive it shares it with my glue code, which converts sprites, colours and background every frame. At the end of October a fixed test run lost 283 frames out of 1,800. The game was clearing its sprite list one long word at a time and loading each of its 40 objects before checking whether it was active. With a handful of those routines rewritten in assembly, and 16×32 sprites drawn as one Mega Drive sprite instead of two, the same run loses around 15.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/karnov-md-stage-4.png&quot; alt=&quot;Karnov on the Mega Drive: Karnov in a red cave with a yellow floor and stalactites, stage 4.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The Mega Drive has four palettes of 16 colours, and the first stage alone uses five for the background and eight for sprites. A fixed plan per stage left some sprites in the wrong colours, so I tried sharing the colours out on the fly. Lost frames went from 8 to 25, and enemies could change colour on screen. An enemy can look different from the arcade, but it can&#x27;t change in front of you. Now each enemy palette has a fixed place per stage, and their tiles are stored in the ROM already converted, which brought it back to 11 lost frames. For a while the enemies came out full of holes, because the DMA buffer sat at an odd address and everything arrived shifted by one byte.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/karnov-md-stage-5.png&quot; alt=&quot;Karnov on the Mega Drive: Karnov swims under the sea in stage 5, below a rock with a giant shell and surrounded by small fish.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The underwater stage is the worst. Schools of fish put up to 15 objects on screen. With 15 active the Mega Drive loses 28% of the frames, and with 13 or fewer, about 1%. Half of that time goes to my sprite code and half to the game, mostly checking every enemy against Karnov&#x27;s fireballs. Unrolling that check took the stage from about 90 lost frames to 70 out of 3,559.&lt;/p&gt;
+&lt;p&gt;Sprites per line are another problem. In this mode the Mega Drive draws 64 sprites at most, and 16 per line. In stages 6 to 9 the arcade goes over 64 in 6 to 9% of the frames, up to 87 in the ninth, and over 16 per line about as often. What doesn&#x27;t fit isn&#x27;t drawn.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/karnov-md-stage-6.png&quot; alt=&quot;Karnov on the Mega Drive: Karnov jumps between broken columns in front of a temple with caryatids, stage 6.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The difficulty setting doesn&#x27;t help: in the arcade it changes how tough and aggressive enemies are, not how many appear. It will probably go like Tiger Road, where one kite man at a time took dropped frames in level 3 from almost 29% to around 3%. Fewer fish at once in the fifth stage, then a look at the later stages to see whether the missing sprites are noticeable.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road MD: ten days of testing, up to V1.2</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-md-v1-2/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-md-v1-2/</id>
+<published>2026-11-17T12:00:00Z</published>
+<updated>2026-11-17T12:00:00Z</updated>
+<summary>Several nights of fixes and cuts made by hand, room by room, so Tiger Road runs better on a real Mega Drive. This is where V1.2 came from.</summary><category term="mega-drive"/>
+<content type="html">&lt;p&gt;The last ten days have been almost all testing. I play each build on a real Mega Drive and in BlastEm, take photos or screenshots and save states of anything odd, and the fix usually comes back the same day. The boot screen now shows a version number instead of a build date, and today it reads V1.2.&lt;/p&gt;
+&lt;p&gt;The level 2 mid-boss, the two golden statues, took four evenings. First the game froze completely: the music kept playing and nothing on screen moved. It was a trick to draw the standing statue in the background layer and save sprites, which got stuck in a loop. Then Wong started falling in slow motion during the fight, and when the main statue moved towards Wong, its lower half vanished, because the code hiding its upper arms was matching tile numbers that turned out to be its thighs. After an insane number of tries and tricks and tweaks and test builds, the statue on the right had to go, completely, painted over with wall, and the main one no longer throws projectiles. It was frustrating to come to the conclusion I had to make the cuts, but in the end I&#x27;d rather take that over more flickering.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-v1-2-03.png&quot; alt=&quot;Tiger Road on the Mega Drive: two green giants flank Lee Wong under a dialogue box that reads THIS WILL BE YOUR FINAL RESTING PLACE.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;What else? The skull room in level 2 allows two zombies at most, and the skulls breathe half as many fire particles, which took the frames where the game couldn&#x27;t rebuild its sprite list from 28.5% to almost zero. The green twins in level 5 flickered when they attacked on top of each other. Now the one on the left is always drawn in front, and the code that keeps them under the limit of 16 sprites per line was rewritten in assembly. The intro storm was too slow for its music and went from 584 frames to 472. The arcade does it in 353, so there&#x27;s still a gap. The black screen after pressing START went from about 153 frames to 56.&lt;/p&gt;
+&lt;p&gt;Today I spent the afternoon in the yellow crocodile room in level 4. On console it slowed down when jumping between platforms: each head was 15 small sprites and there are usually four of them. Now each head is six bigger Mega Drive sprites, and dropped frames in the room went from 6.8% to 1.7%. Then there was the background flashing as a platform sinks. It&#x27;s the arcade&#x27;s own effect, but it looked like a bug when on console, so I simply left the colours fixed instead. It took four builds. One turned the bottom of the blue column grey on the way in, another left the water grey after dying in the room. The one that works saves those three palettes the first time you enter the room in each level and rewrites them every frame.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-v1-2-02.png&quot; alt=&quot;Tiger Road on the Mega Drive: Lee Wong stands on rocks over the water below a cliff, with a golden urn above him and a kite man flying on the right.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The other bugs from the last few days, and what caused them:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;After beating Fudo, Wong walked out in front of the wall instead of behind it. The TIME COUNT text switched the foreground layer to text mode. Short texts like that one are now drawn with sprites.&lt;/li&gt;
+  &lt;li&gt;Crossing some doors in level 4 showed squares with graphics from other rooms. The tile cache ran out of space and freed blocks that were still on screen. In that case the new room now gets the colours that are still available, which may not be as faithful to the arcade but I&#x27;ll take that over broken graphics.&lt;/li&gt;
+  &lt;li&gt;The lives counter disappeared in the crocodile room. The bottom lines had too many sprites, and the lives were last in the list. They go first now.&lt;/li&gt;
+  &lt;li&gt;The flag of the level 4 boss was greyish green instead of yellow and brown, because that stretch of the level shares palettes. Changing four colours fixed it.&lt;/li&gt;
+  &lt;li&gt;Before the map after that boss, the arcade shows a mosaic of bits of rooms while it switches banks. It seems the arcade does it that way, but it definitely looks like an error to me, so I prefer a black screen there.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tiger Road MD v1.2 is available on &lt;a href=&quot;https://hombreimaginario.itch.io&quot;&gt;my Itch.Io page&lt;/a&gt;. You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates!&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Shadow Warrior DC: 30th Anniversary Edition</title>
+<link href="https://hombreimaginario.com/posts/shadow-warrior-dc-30th-anniversary-edition/"/>
+<id>https://hombreimaginario.com/posts/shadow-warrior-dc-30th-anniversary-edition/</id>
+<published>2026-11-10T12:00:00Z</published>
+<updated>2026-11-10T12:00:00Z</updated>
+<summary>The Dreamcast port of Shadow Warrior becomes the 30th Anniversary Edition: both official expansions built in, a new start-up screen, fewer disc reads during play and a new Performance Mode.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;After what feels like a hundred more test builds... We&#x27;re almost done!&lt;/p&gt;
+&lt;p&gt;It’s been a busy ten days for the &lt;strong&gt;Shadow Warrior&lt;/strong&gt; Dreamcast port, now renamed &lt;strong&gt;30th Anniversary Edition&lt;/strong&gt;, because why the hell not.&lt;/p&gt;
+&lt;p&gt;The two official expansions, &lt;strong&gt;Twin Dragon&lt;/strong&gt; and &lt;strong&gt;Wanton Destruction&lt;/strong&gt;, are now fully integrated in the port, making it sort of a trilogy instead of a single game. Hence, &quot;New Game&quot; lists both original episodes alongside the two add-ons, and switching between them restarts quickly from a copy of the program kept in video RAM (as opposed to the original PC releases which actually had to completely reboot the game to load the expansions!). The menu picture stays on screen while it switches. &quot;Load Game&quot; has one save slot per game, and loading a save from another game switches to that game first.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-gate.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: Lo Wang holds a katana in front of a wooden gate with a round emblem, on a grassy courtyard.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The expansions also have their own credits pages, giving the original teams at Sunstorm Interactive, Level Infinity and Wylde Productions the credit they deserve (as far as I know, these credits were never there in the original PC releases). There is also a &lt;strong&gt;new start-up screen&lt;/strong&gt; for the 30th anniversary, with one of four backgrounds picked at random each time you switch the console on!&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-30th-start.png&quot; alt=&quot;Shadow Warrior 30th Anniversary Edition start-up screen: an illustration of Lo Wang with a sword, the game&#x27;s logo, &#x27;Original game by 3D Realms&#x27;, &#x27;Dreamcast port by hombreimaginario&#x27; and a note that the expansions Twin Dragon and Wanton Destruction are included.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;One of four random start-up screens made just for this port.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Under the hood, most of the work went into smoother play. Art and sounds that used to be read from the disc mid-level are now loaded up front or streamed in the background. Free video RAM keeps a second copy of graphics, so the game reads from the disc much less often while you play. The renderer got several speed-ups, especially in &lt;strong&gt;Performance Mode&lt;/strong&gt; (half-width 3D view), another new addition to this port.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-medkit.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: Lo Wang aims a minigun at an enemy in a doorway of a Japanese-style room, with a &#x27;MedKit +20&#x27; message on screen.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Smaller touches: on-screen prompts now name the pad’s A and B buttons, and the test build shows a live FPS counter for testers. Next up is measuring every level on real hardware.&lt;/p&gt;
+&lt;p&gt;So... &lt;em&gt;Who wants some Wang?&lt;/em&gt; 🥷&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Karnov MD: the simpler one?</title>
+<link href="https://hombreimaginario.com/posts/karnov-md-first-weeks/"/>
+<id>https://hombreimaginario.com/posts/karnov-md-first-weeks/</id>
+<published>2026-11-10T12:00:00Z</published>
+<updated>2026-11-10T12:00:00Z</updated>
+<summary>Partly because it looked easier to adapt than Tiger Road, partly because an unofficial Neo Geo version exists, a few days ago I started porting Data East&#x27;s Karnov to the Mega Drive. Here&#x27;s where it stands.</summary><category term="mega-drive"/>
+<content type="html">&lt;p&gt;As it seems I can’t sit still, out of curiosity I started a new port: Data East’s &lt;em&gt;Karnov&lt;/em&gt;, from 1987, to the Mega Drive. Part of the motivation was knowing that an unofficial port of the arcade already exists for the Neo Geo, and part was thinking it would be less problematic to adapt than &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-day-one/&quot;&gt;Tiger Road&lt;/a&gt;: fewer levels, fewer music tracks and, on the surface, a less advanced game. I may be wrong, as we’ll see in future updates.&lt;/p&gt;
+&lt;p&gt;Like Tiger Road, the arcade board runs on a 68000, so this is another binary port: the original program runs on the Mega Drive, and a layer of glue code translates what it asks of the arcade hardware into Mega Drive graphics, palettes and sound. The differences are still there, though. The arcade shows 256×240 pixels and the Mega Drive 224 lines, so 8 lines are cropped from the top and 8 from the bottom. Its sound runs on a separate board with its own 6502 and two Yamaha FM chips (a YM2203 and a YM3526), so the music and effects are converted for a player of my own on the Mega Drive&#x27;s Z80, using its FM and PSG channels, with a few effects played as the arcade&#x27;s own samples through the DAC.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/karnov-md-stage-1.png&quot; alt=&quot;Karnov on the Mega Drive: the first stage, with Karnov among dead trees, enemies on both sides and a PRESS START prompt.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The first steps were analysis tools and a comparison of the different versions of the game, which ended with the Japanese one as the base. Soon the port was booting to the title screen and playing the first stage with its scrolling background. Then came the sprites and colours for each stage, the map screen between stages, a side-by-side comparison of all nine stages with the arcade, and finally the sound. Along the way, no more INSERT COIN, no more FREE PLAY label in the demo. In their place there’s a PRESS START prompt, a pause with its own PAUSE label, a difficulty selector on the title screen and a start-up notice with the build name.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/karnov-md-title.png&quot; alt=&quot;Karnov on the Mega Drive: the title screen, with the golden Karnov logo between two stone dragons and a difficulty selector (Easy, Normal, Hard, Very Hard).&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The first builds had their share of bugs: black stripes on the background after dying, a GET READY message drawn in black, almost-black pieces left over the stage when switching to the map, half the frames going black during screen changes, music slowing down on the console whenever its Z80 was paused for DMA transfers, Karnov freezing at the start of a new stage, and pieces flickering on the map screen because too many sprites shared the same line. All of them are fixed now, and work continues on cutting dropped frames.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road: Sega Saturn and Dreamcast</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast/</id>
+<published>2026-11-07T12:00:00Z</published>
+<updated>2026-11-07T12:00:00Z</updated>
+<summary>The plan was always to reuse the analysis and breakdown of the original arcade to bring Capcom&#x27;s classic to the Mega Drive&#x27;s big sisters, for a port with no compromises.</summary><category term="saturn"/><category term="dreamcast"/>
+<content type="html">&lt;p&gt;The plan was always to reuse everything learned while taking the original arcade apart for the &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-day-one/&quot;&gt;Mega Drive port&lt;/a&gt; (memory maps, code, graphics, sound) to bring Capcom&#x27;s classic to the Mega Drive&#x27;s big sisters, the Saturn and the Dreamcast, this time without having to give anything up. Both projects started on the same day, less than two weeks after the Mega Drive one, and grew quickly as it moved forward, picking up its changes along the way: free play, pause, attract mode, the difficulty selector on the title screen.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-dc-default.png&quot; alt=&quot;Tiger Road with black bands on both sides: the hero faces a hawk-carrying boss in a cave.&quot; width=&quot;598&quot; height=&quot;448&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;Fig. 1. This is how Tiger Road looks by default on NG, SS and DC.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Each console needed a different approach. The Saturn has a chip from the 68000 family, the 68EC000 that normally drives its sound, so this is a binary port like the Mega Drive one: the arcade&#x27;s program runs on it, and the two SH-2 processors do the rest. Sprites go through the VDP1 and backgrounds through the VDP2, and the result matches the arcade pixel by pixel: 305 captures across the five stages, with no differences other than the ones made on purpose. The weak point is the music. Generating the arcade&#x27;s FM sound in real time would take more than four times the power of one SH-2, so the music plays from CD audio tracks, while the effects come from the arcade&#x27;s own sound program running on the second SH-2.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-dc-fullscreen.png&quot; alt=&quot;Tiger Road on the Dreamcast in full screen: the hero fights among bats in a ruined wooden building.&quot; width=&quot;598&quot; height=&quot;448&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;Fig. 2. And this is what it looks like when you press Y to toggle full screen on the Dreamcast.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The Dreamcast has no 68000 at all, so here the whole arcade board is reproduced in C: the 68000, its Z80s and its two YM2203 sound chips, checked against MAME until the memory and the picture were identical over a 4,000-frame game. The SH-4 is fast enough to generate the FM sound exactly in real time, so music plays from CD tracks with the original FM as a fallback, and the PowerVR draws the picture. On top of that come a few Dreamcast touches, like a cover for the GDEMU menu and a logo on the VMU screen.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ss-bezel1.png&quot; alt=&quot;Tiger Road on the Saturn with a decorative bezel on the side bands: the hero fights two enemies by a lake.&quot; width=&quot;320&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;Fig. 3. Tiger Road on the Saturn, with bezel 1 on.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Then there&#x27;s the screen. The arcade runs at 256×224, and the Mega Drive has a 256-pixel-wide mode, so the game fills the screen with nothing lost. The Saturn and the Dreamcast don&#x27;t have that mode. On the Saturn, the picture sits in the centre of a 320×224 screen with black bands on both sides, which can be filled with bezels using L and R. On the Dreamcast, Y switches between square pixels (exactly double size, 512×448) and the arcade&#x27;s original 4:3 shape (598×448), with a reminder on the map screen and the boss captions.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ss-bezel2.png&quot; alt=&quot;Tiger Road on the Saturn with an illustrated bezel on the side bands: the hero fights soldiers outside a temple gate in the first level.&quot; width=&quot;320&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;Fig. 4. Tiger Road on the Saturn, with bezel 2 on. This one looks particularly nice on CRT.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;By early November both versions had caught up with the &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-languages-stereo/&quot;&gt;latest Mega Drive build&lt;/a&gt;: three languages (Japanese with its original logo and dialogues, English with the typos corrected, and Spanish) and stereo music using the same layout. Only here it comes in full quality: each track was recorded channel by channel from the arcade&#x27;s own sound and mixed in stereo into CD audio tracks.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;And one very special detail:&lt;/strong&gt; both versions also bring back the &lt;strong&gt;Japanese voices&lt;/strong&gt;. It&#x27;s a small thing, as there aren&#x27;t that many of them, but they were never heard outside Japan: the chips that played them were removed from the Western board, and the Western program simply skips them. On the Saturn and the Dreamcast, Tiger Road finally gets its voice back, wherever you play it.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road MD: three languages and stereo</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-md-languages-stereo/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-md-languages-stereo/</id>
+<published>2026-11-06T12:00:00Z</published>
+<updated>2026-11-06T12:00:00Z</updated>
+<summary>The Mega Drive port of Tiger Road now speaks Japanese, corrected English and Spanish, plays its music in stereo, and makes a few cuts where the console can&#x27;t keep up with the arcade.</summary><category term="mega-drive"/>
+<content type="html">&lt;p&gt;The biggest addition in these weeks is a language selector at start-up. The arcade came out in Japan as &lt;em&gt;Tora-he no Michi&lt;/em&gt;, with Japanese text, and abroad as &lt;em&gt;Tiger Road&lt;/em&gt;, with an English translation with a few typos. The port now offers both, plus a third option: &lt;strong&gt;Japanese&lt;/strong&gt;, recovering the arcade&#x27;s original texts, the routines that draw them and the Japanese logo; &lt;strong&gt;English&lt;/strong&gt;, with the original typos corrected; and a new &lt;strong&gt;Spanish&lt;/strong&gt; translation, covering the dialogues, the boss captions, the ending and the port&#x27;s own prompts (PULSA START, PAUSA, DIFICULTAD), with proper ¿ and ¡ characters.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-spanish.png&quot; alt=&quot;Tiger Road on the Mega Drive in Spanish: the old monk in the temple courtyard says the children have been kidnapped and taken to Ryu Ga Doh.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The other novelty is in the sound: the arcade plays its music in mono, and the port now plays it in &lt;strong&gt;stereo&lt;/strong&gt;. For each of the game&#x27;s 23 tracks, a table spreads its six FM channels across the stereo field: the lowest and highest voices stay in the centre and the rest alternate between left and right, as in the &lt;a href=&quot;https://hombreimaginario.com/posts/karnov-md-first-weeks/&quot;&gt;Karnov&lt;/a&gt; port. Which voice is the low one and which the high one was measured in MAME, the Z80 sound driver applies the layout as each track starts, and fanfares keep the layout of the music that was playing. Sound effects, played on the PSG, stay in mono. On top of that, the volume of each track was measured at the Mega Drive&#x27;s output so that none of them sounds quieter than the rest.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-village.png&quot; alt=&quot;Tiger Road on the Mega Drive: the hero swings an axe on a wooden ledge in the level 3 village while a brute appears at a doorway.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Not everything can run as in the arcade, though. The Mega Drive can’t move as many sprites as the original board at the same speed, so eventually some decisions had to be made to keep the game fluid: only one kite man at a time in level 3 (which brought dropped frames in that part down from almost 29% to around 3%), no more than two giant snakes at the same time in the cave section, rope climbers and village brutes one at a time, and the village doors are now part of the background instead of sprites, which also makes this section so much more bearable.&lt;/p&gt;
+&lt;p&gt;The ending is also in place, with its Spanish texts, although the children&#x27;s climb and celebration are shown as still images, since the full animation went over the Mega Drive&#x27;s limit of sprites per line.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Cruis&#x27;n USA DC: Arcade Edition</title>
+<link href="https://hombreimaginario.com/posts/cruisn-usa-dc-arcade-edition/"/>
+<id>https://hombreimaginario.com/posts/cruisn-usa-dc-arcade-edition/</id>
+<published>2026-11-05T12:00:00Z</published>
+<updated>2026-11-05T12:00:00Z</updated>
+<summary>Almost there: the arcade Cruis&#x27;n USA running natively on the Dreamcast, now at full arcade speed on real hardware. Here&#x27;s what it adds over the original.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;Friendly reminder that &lt;em&gt;Cruis&#x27;n USA: Arcade Edition&lt;/em&gt; is almost ready and I&#x27;m focusing now on tweaks, polishing and little performance optimizations.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://hombreimaginario.com/posts/cruisn-usa-dc-first-days/&quot;&gt;As mentioned&lt;/a&gt;, this is not a port of the N64 release, nor does it emulate the arcade; instead, it translates the Midway V-Unit program from its released source code into native DC code and replaces its video and sound hardware with the Dreamcast&#x27;s PowerVR and AICA.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-appalachia.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: a silver sports car heads towards a stone arch bridge between rocky cuttings in the Appalachia stage.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Compared with the original arcade, naturally it adds Dreamcast controller support (analog stick or d-pad, triggers for gas and brake, and manual shifting on the d-pad), free play (no coins, no limited continues), pause with START during a race (the music keeps playing), high scores and settings saved to the VMU, the Midway logo on the VMU screen during attract mode, and controller vibration.&lt;/p&gt;
+&lt;p&gt;The hidden cars and tracks, which needed button combinations on the cabinet, are toggled with X and an on-screen prompt. Distant objects also fade in instead of popping up, and attract mode picks tracks at random (the original arcade would always feature the same demo tracks in the same order).&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-grand-canyon.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: a bronze sports car takes a curve between the red cliffs of the Grand Canyon stage.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Over the last few weeks the work has focused on real hardware performance. Races now run at full arcade speed, and crashes into lamp posts, trees and cars still behave like the original even though the game moves further each frame. Iowa no longer reads from the CD nonstop (which was a problem during the first weeks of this project), several black screens have been fixed (after the high score table and when entering initials), and black lines and other artifacts have been virtually eradicated.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-death-valley.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: a silver sports car on the dusty edge of a desert road in Death Valley, mountains behind.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;There is also a new &quot;Arcade Edition&quot; loading/logo screen with the build number, a GDEMU cover, and a number of rendering and code optimizations that make the game somewhat lighter.&lt;/p&gt;
+&lt;p&gt;Coming soon to a &lt;a href=&quot;https://github.com/hombreimaginario&quot;&gt;GitHub&lt;/a&gt; near you! You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Shadow Warrior DC: two weeks in</title>
+<link href="https://hombreimaginario.com/posts/shadow-warrior-dc-two-weeks/"/>
+<id>https://hombreimaginario.com/posts/shadow-warrior-dc-two-weeks/</id>
+<published>2026-10-19T12:00:00Z</published>
+<updated>2026-10-19T12:00:00Z</updated>
+<summary>Two weeks of Shadow Warrior on the Dreamcast: fewer pauses for disc reads, saves that fit on a VMU, music that picks up where it left off, VGA output and a hand-drawn logo on the VMU.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;Two weeks after the &lt;a href=&quot;https://hombreimaginario.com/posts/shadow-warrior-dc-first-days/&quot;&gt;first post&lt;/a&gt;, the Dreamcast port has moved from &quot;it runs&quot; towards &quot;it feels like a console game&quot;. Most of the work has gone into living with the console&#x27;s limits: 16 MB of RAM, a CD drive instead of a hard disk, and a VMU with very little room for saves.&lt;/p&gt;
+&lt;p&gt;Some of the problems found along the way, and how they were solved:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Pauses to read the disc:&lt;/strong&gt; any graphic or sound not already in memory meant stopping to read the CD in the middle of the action. Each level now preloads what fits in the cache by priority, leaving rare art for last, and makes sure Lo Wang&#x27;s voice lines and pain grunts, explosion debris and the city&#x27;s ambient sounds (sirens, traffic, aircraft, bikes) are always there. Diagnostic builds count every disc read during play to find what&#x27;s still missing.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Music cut by data reads:&lt;/strong&gt; the drive can&#x27;t play a CD audio track and read data at the same time, so the music used to stop whenever the game loaded something. It now resumes from the point where it was cut instead of starting over.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Saves too big for a VMU:&lt;/strong&gt; saves are now compressed in chunks straight to the file, store only what has changed since the level loaded, and use a half-size picture for the load menu. The settings file went down from 14 blocks to 5, and the game tells you how many blocks a save needs before writing it.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Speed:&lt;/strong&gt; triple buffering, a larger 9 MB cache for the game&#x27;s art, and faster code for drawing sprites, clearing the screen and copying memory.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-episode.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: the Episode menu offering Enter the Wang (four levels, shareware version) and Code of Honor (eighteen levels, full version only).&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;And some additions for the Dreamcast version:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;VGA output, for a sharper picture on a monitor.&lt;/li&gt;
+  &lt;li&gt;A hand-drawn &lt;em&gt;Shadow Warrior&lt;/em&gt; logo on the VMU screen outside play, in addition to the player&#x27;s stats during the game.&lt;/li&gt;
+  &lt;li&gt;The Options menu shows which controller slots are in use and the last jolt sent to the Jump Pack.&lt;/li&gt;
+  &lt;li&gt;Menus moved and spaced so they fit within the visible area of a CRT, and calmer turning with the analog stick.&lt;/li&gt;
+  &lt;li&gt;Shorter Credits screens with the port signed, keeping the original GPL notice scrolling underneath.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For more updates, you can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt;.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Cruis&#x27;n USA DC: progress report</title>
+<link href="https://hombreimaginario.com/posts/cruisn-usa-dc-progress-report/"/>
+<id>https://hombreimaginario.com/posts/cruisn-usa-dc-progress-report/</id>
+<published>2026-10-18T12:00:00Z</published>
+<updated>2026-10-18T12:00:00Z</updated>
+<summary>A few weeks into the Dreamcast port of the arcade Cruis&#x27;n USA: how the V-Unit code gets onto the console, the problems solved along the way, the extras, and where performance stands.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;For a few weeks now I&#x27;ve been working on this Dreamcast port of the original arcade version of &lt;em&gt;Cruis&#x27;n USA&lt;/em&gt;. &lt;a href=&quot;https://hombreimaginario.com/posts/cruisn-usa-dc-first-days/&quot;&gt;As I mentioned before&lt;/a&gt;, this is not the N64 game, at all: it&#x27;s the real arcade&#x27;s graphics, sound, cars and tracks running natively on the DC. It&#x27;s still a work in progress, but it already boots, plays full races and has been tested on real hardware through GDemu.&lt;/p&gt;
+&lt;p&gt;The arcade runs on Midway&#x27;s V-Unit board, built around a TMS320C31 DSP and a custom polygon chip, so there&#x27;s no ready-made path to the Dreamcast. The source code for the game was made public and I used it as a map, but rather than rewriting the game, the C31 machine code was first translated into C, which was then compiled for the Dreamcast&#x27;s SH-4 with KallistiOS. The hottest routines (vertex transforms, polygon submission, object scanning) are rewritten by hand as native code. The V-Unit&#x27;s polygon packets are converted on the fly into PowerVR polygons, and the DCS sound is pre-rendered into samples that play on the AICA. Everything is checked against a reference interpreter and against MAME, frame by frame where needed.&lt;/p&gt;
+&lt;p&gt;So yes, this was all a pain in the ass and turned out to be much more time-consuming than I initially thought, despite the source code being available, because the hardware used on the original arcade and the one inside our favourite white box are vastly different.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-attract.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: the attract mode with the game&#x27;s logo over a tree-lined avenue, a purple and a blue car ahead and a red Corvette alongside.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Some of the problems found along the way, and how they were solved:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Floating point:&lt;/strong&gt; the C31 uses its own float format. Every value has to be converted to and from IEEE, thousands of times per frame. A bit-exact fast path, verified against all 4 billion possible values, gave a 6.6% speed-up on its own.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Memory:&lt;/strong&gt; the translated code is several MB and the DC only has 16 MB of RAM. Most of it is compiled for size, with only the hot paths optimized for speed.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Timing:&lt;/strong&gt; the game counts vertical blanks to move everything, and some animations advance once per game loop. The port follows a clock driven by the emulated C31 cycles, falling back to real time when the DC can&#x27;t keep up, so menus run at the arcade&#x27;s pace and races stay at the right speed.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Collisions:&lt;/strong&gt; an addressing subtlety in the C31&#x27;s parallel instructions scrambled every collision box. Cars hit you without touching and fences were ignored. Collision rates now match MAME. This is still the port&#x27;s main weak point, though.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Real PowerVR vs emulators:&lt;/strong&gt; issues that Flycast and Redream don&#x27;t show (stray lines on distant cars, polygon list overflows) were tracked down with diagnostic builds on real consoles. Still needs fixes, though.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Textures:&lt;/strong&gt; the arcade&#x27;s 8-bit paletted texture pages are converted to ARGB1555 and cached in VRAM, with large textures stored at half resolution to fit.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-choose-car.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: the Choose Car screen in a garage, showing the Devastator V1&#x27;s stats and the prompt &#x27;Press X for hidden cars!&#x27;.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;On the other hand, some extras for this port are:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;No RAM/ROM check or Midway/Nintendo weird-looking loading screen: new, cleaner, faster custom loading screen with the game&#x27;s logo.&lt;/li&gt;
+  &lt;li&gt;VMU saves and logo, Jump Pack support.&lt;/li&gt;
+  &lt;li&gt;A fade-in for objects popping up on the horizon. The original was far from perfect in the drawing distance / popping department, so this is me trying to hide or partially solve that.&lt;/li&gt;
+  &lt;li&gt;And all the arcade&#x27;s hidden cars and tracks, unlockable from their menus with the X button.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Current status: races run mostly at 28.5 fps, the same rate as the arcade, with drops to 19 fps in the busiest scenes. The attract demo is still heavier, and performance work continues. Feedback from people testing on real hardware has been invaluable so far, so comments and testing reports are very welcome.&lt;/p&gt;
+&lt;p&gt;More news soon!&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road MD: two weeks of polish</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-md-two-weeks/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-md-two-weeks/</id>
+<published>2026-10-17T12:00:00Z</published>
+<updated>2026-10-17T12:00:00Z</updated>
+<summary>Two weeks after the first post, the Mega Drive port of Tiger Road has steadier colours, fewer flickering sprites, better sound on real hardware and a proper attract mode.</summary><category term="mega-drive"/>
+<content type="html">&lt;p&gt;Two weeks after the &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-day-one/&quot;&gt;first post&lt;/a&gt;, most of the work on the Mega Drive port of &lt;em&gt;Tiger Road&lt;/em&gt; has gone into making it look and sound like the arcade on a console with far fewer colours and sprites to spare.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-waterfall.png&quot; alt=&quot;Tiger Road on the Mega Drive: the hero stands by a cave waterfall under Japanese characters, with the score and timer at the top.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Some of the problems found along the way, and how they were solved:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Colours:&lt;/strong&gt; the arcade&#x27;s palettes don&#x27;t fit in the Mega Drive&#x27;s four lines of 16 colours, and choosing them on the fly made things change tone mid-level: brown snake heads that should be green, a grey waterfall, enemies turning pale when they came back. Background colours are now worked out in advance for each stretch of rooms when the ROM is built, and each room has a fixed palette for its main enemies, so everything looks the same every time you see it.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Too many sprites:&lt;/strong&gt; some scenes go over what the Mega Drive can show at once. Instead of pieces disappearing for good, sprites now take turns flickering; no more than two kite men fly at the same time in level 3; and the spiked ceiling trap was rebuilt from 11 pieces in 10 sprites so its chains and door line up.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Sound:&lt;/strong&gt; the FM music was rebalanced against the effects and between tracks, effects that played an octave too low (you couldn&#x27;t hear the footsteps on the stairs) were fixed, and the noise channel works. On a real console the sound processor sometimes started in the wrong state; it&#x27;s now set up properly at boot and watched in case it stalls.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-fight.png&quot; alt=&quot;Tiger Road on the Mega Drive: the hero, with an axe, fights three bald monks in a temple courtyard.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The presentation is closer to a finished game too: a difficulty selector on the title screen, like the &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-ng-day-one/&quot;&gt;AES version of the Neo Geo port&lt;/a&gt;, an attract mode that cycles through the legal notice, the demo (now with the level music) and the title screen, the logo and copyright fading in as in the arcade, a BETA VERSION label, and a start-up notice making clear this is a non-commercial fan project still in development.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Cruis&#x27;n USA DC: the arcade, not the N64</title>
+<link href="https://hombreimaginario.com/posts/cruisn-usa-dc-first-days/"/>
+<id>https://hombreimaginario.com/posts/cruisn-usa-dc-first-days/</id>
+<published>2026-10-07T12:00:00Z</published>
+<updated>2026-10-07T12:00:00Z</updated>
+<summary>Bringing the original arcade Cruis&#x27;n USA to the Dreamcast, starting from the arcade code rather than the Nintendo 64 version, and finding out the hardware gap is wider than I thought.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;This is not a port of the Nintendo 64 version of &lt;em&gt;Cruis&#x27;n USA&lt;/em&gt;. The starting point is the original arcade code, the program that ran on Midway&#x27;s V-Unit hardware, which has been made public. The idea is to bring the arcade game itself to the Dreamcast, with its own graphics, sound and handling, rather than adapt the home conversion.&lt;/p&gt;
+&lt;p&gt;I naively thought it would be simpler than it is. The arcade&#x27;s main processor is a Texas Instruments TMS320C31, a DSP that has nothing in common with the Dreamcast&#x27;s SH-4, so its code can&#x27;t just run: it first ran through an interpreter, and then through a static recompiler that translates the C31 code into C, checked against the interpreter so both behave the same. The 3D is just as different. The arcade prepares its scenes for its own polygon hardware, so the routines that transform vertices and send polygons have to be rewritten natively for the PowerVR, and the textures converted on the fly. Sound comes from a separate DCS board; for now, the game&#x27;s sounds are pre-rendered with MAME into a sound bank that the Dreamcast plays back following the same DCS commands the game sends.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-desert.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: a red sports car races down a desert highway under a cloudy sky, in 10th place.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Four days in, it boots on the console and runs races with sound, saves the arcade&#x27;s settings to the VMU (whose screen also shows your position and speed), supports the Jump Pack, and is being tested on real hardware, which has already turned up its own set of hangs and glitches. The big fight ahead is speed: getting a frame rate that feels like the arcade.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Shadow Warrior DC: the console version it never had</title>
+<link href="https://hombreimaginario.com/posts/shadow-warrior-dc-first-days/"/>
+<id>https://hombreimaginario.com/posts/shadow-warrior-dc-first-days/</id>
+<published>2026-10-06T12:00:00Z</published>
+<updated>2026-10-06T12:00:00Z</updated>
+<summary>A fan port of 3D Realms&#x27; 1997 Build engine shooter to the Dreamcast, starting from the released source code and its portable JFShadowWarrior version.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;&lt;em&gt;Shadow Warrior&lt;/em&gt; came out in 1997, made by 3D Realms, the same people behind &lt;em&gt;Duke Nukem 3D&lt;/em&gt;, and running on the same engine, Ken Silverman&#x27;s Build. Unlike Duke, it never made it to the consoles of its day: there was no version for the PlayStation or the Saturn, nor later for the Dreamcast or the PS2. This is a fan port to put that right, at least on the Dreamcast.&lt;/p&gt;
+&lt;p&gt;The starting point is the original code, released by 3D Realms under the GPL in 2005, or more precisely the portable version of it published as JFShadowWarrior (JFSW), which already runs on modern systems. On top of that goes a Dreamcast layer built on KallistiOS: graphics, sound effects through the console&#x27;s AICA sound chip, music as CD audio tracks, and support for the controller, keyboard and VMU. Build draws everything in software, so it&#x27;s the Dreamcast&#x27;s SH-4 that renders every frame, and the PowerVR only has to put it on screen. The several screen resolutions the original code offered have been removed, leaving the game at a fixed 320×240, and so have some of the more exotic features the Dreamcast port would never use anyway, such as voxels.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-ingame.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: Lo Wang holds a katana in a wooden room, with the status bar showing health, armour, weapons, ammo, inventory and keys.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;The first playable build came together within a few hours of starting. A few days in, settings and saved games live on the VMU, compressed so a save fits in its few blocks; the VMU screen shows the title and the player&#x27;s stats; the Jump Pack rumbles on hits, heavy weapons and earthquakes; and an Options menu lets you switch on the PC cheat codes from the pad. Real hardware is already proving stricter than the emulators, with crashes from memory reads the SH-4 won&#x27;t tolerate.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road NG: day one</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-ng-day-one/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-ng-day-one/</id>
+<published>2026-10-04T12:00:00Z</published>
+<updated>2026-10-04T12:00:00Z</updated>
+<summary>A second Tiger Road port, this time to the Neo Geo: the same arcade code, with backgrounds rebuilt from sprites and the music adapted to a different sound chip.</summary><category term="neo-geo"/>
+<content type="html">&lt;p&gt;Practically at the same time as the &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-day-one/&quot;&gt;Mega Drive port&lt;/a&gt;, I started a second one, this time to the Neo Geo. SNK&#x27;s hardware also pairs a 68000 with a Z80 for sound, so the same binary-port approach applies, and much of the groundwork from the Mega Drive version (tools, documentation, notes on the arcade code) could be reused from the start.&lt;/p&gt;
+&lt;p&gt;The big difference is video: the Neo Geo has no tile-based background layers, only sprites and a fixed text layer, so the arcade&#x27;s scrolling backgrounds have to be rebuilt out of sprites. Within a few hours the original program was booting through to the title screen and the attract demo, with the arcade&#x27;s colours mapped to the Neo Geo palette and the picture matching the arcade. Unlike the Mega Drive, though, the Neo Geo has no 256-pixel-wide mode: its screen is 320 pixels wide, so for now, until I find an alternative (if there is one), the game runs with black bars on both sides.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ng-day-one-03.png&quot; alt=&quot;Tiger Road on the Neo Geo: the hero faces a hopping jiangshi vampire in front of a pile of skulls and a giant skull.&quot; width=&quot;960&quot; height=&quot;672&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Sound took a different path. The arcade&#x27;s original Z80 program runs on the Neo Geo&#x27;s own Z80, with a driver that translates its output for the YM2610. The catch is that the arcade board has two YM2203 chips, six FM channels in total, while the YM2610 only has four, and squeezing the music into four channels meant losing parts of it, the bass among them. The answer was a mixed approach: some parts of the arcade music recorded as ADPCM-B samples and triggered in time with the rest. And since the port is meant for both MVS cabinets and AES home consoles, those first days also covered coins and DIP switches for the former, and free play with a difficulty menu for the latter.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ng-day-one-02.png&quot; alt=&quot;Tiger Road on the Neo Geo: the hero, wielding an axe, flies upwards past green dragons in a cloud-patterned stage.&quot; width=&quot;960&quot; height=&quot;672&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road MD: day one</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-md-day-one/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-md-day-one/</id>
+<published>2026-10-03T12:00:00Z</published>
+<updated>2026-10-03T12:00:00Z</updated>
+<summary>Starting a Mega Drive port of Capcom&#x27;s Tiger Road by running the arcade&#x27;s own 68000 code on the console.</summary><category term="mega-drive"/>
+<content type="html">&lt;p&gt;&lt;em&gt;Tiger Road&lt;/em&gt; (&lt;em&gt;Tora-he no Michi&lt;/em&gt;) is a 1987 action platformer by Capcom. It was released between &lt;em&gt;Ghosts&#x27;n Goblins&lt;/em&gt; (1985) and &lt;em&gt;Ghouls&#x27;n Ghosts&lt;/em&gt; (1988) and shares their style of platforming and gameplay, but set in medieval China.&lt;/p&gt;
+&lt;p&gt;The project is to port it to several classic consoles, starting with the Mega Drive, which will naturally be the one that takes a few cuts (at least until someone with a lot more talent does it better).&lt;/p&gt;
+&lt;p&gt;It runs on a &quot;Capcom-based&quot; or pre-CPS board, and its CPU and sound chips are reasonably similar to the Mega Drive&#x27;s. Its resolution is 256×224, which matches one of the console&#x27;s video modes, meaning it fills the screen with nothing lost and no need to crop or stretch the graphics.&lt;/p&gt;
+&lt;p&gt;So instead of rewriting the game the plan is a binary port: the original 68000 code runs on the console, and a layer of glue code translates what it asks of the arcade hardware into Mega Drive graphics, palettes and sound. The first hours went into rebuilding the ROM, extracting the graphics, taking measurements in MAME and putting together a test ROM to find out whether the idea was viable at all.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-mountain.png&quot; alt=&quot;Tiger Road on the Mega Drive: the hero faces three soldiers outside a temple gate, with a forest and a mountain in the background.&quot; width=&quot;768&quot; height=&quot;672&quot; loading=&quot;lazy&quot;&gt;
+  &lt;figcaption&gt;The port running in BlastEm.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;A couple days later the first level scrolled with its sprites, the arcade&#x27;s colours had been squeezed into the Mega Drive&#x27;s four 16-colour palettes, the music and effects were running on the arcade&#x27;s original Z80 program, and graphics were being sent by DMA straight from ROM to save CPU time. Testing on real hardware through a flashcart brought its own round of fixes, starting with keeping DMA transfers within what fits in vertical blank. The goal from here is a playable ROM that stays as faithful to the arcade as possible, accepting some cuts in colour and sound along the way.&lt;/p&gt;
+&lt;p&gt;Everything is being done from the original arcade ROM. Apart from personal taste, I chose this game because, as far as I know, it doesn&#x27;t step on any other homebrew project already under way. I&#x27;m doing all this for fun, and to learn with the tools I now have at hand, mostly through my work.&lt;/p&gt;
+&lt;p&gt;Once I&#x27;d confirmed it could be done, I started adapting it in parallel to the Neo Geo, Saturn and Dreamcast.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-md-master.png&quot; alt=&quot;Tiger Road on the Mega Drive: an old monk in a temple courtyard tells the hero to go save the children trapped inside.&quot; width=&quot;768&quot; height=&quot;672&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;</content>
+</entry>
+</feed>
