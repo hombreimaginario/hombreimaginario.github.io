@@ -209,5 +209,17 @@
     "cover": "/img/2026/shadow-warrior-dc-twin-dragon-07.png",
     "cover_pixel": true,
     "cover_alt": "Shadow Warrior on the Dreamcast: Lo Wang fires two Uzis down a dark grey corridor, with a lit window and red panels on the left."
+  },
+  {
+    "slug": "cruisn-usa-dc-one-more-lap",
+    "date": "2026-12-11",
+    "title": "Cruis'n USA DC: one more lap",
+    "summary": "Sharper text, no more black flashes, support for unofficial pads, VMUs and wheels, names for the hidden cars and a turquoise Ferrari rescued from the arcade code.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "cruisn-usa",
+    "cover": "/img/2026/cruisn-usa-dc-ferrari-redwood-forest.png",
+    "cover_alt": "Cruis'n USA on the Dreamcast: a turquoise Ferrari races through Redwood Forest as a red car flips over a blue one ahead."
   }
 ]
