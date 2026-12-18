@@ -5,8 +5,30 @@
 <link href="https://hombreimaginario.com/feed.xml" rel="self"/>
 <link href="https://hombreimaginario.com/"/>
 <id>https://hombreimaginario.com/</id>
-<updated>2026-12-18T12:01:27Z</updated>
+<updated>2026-12-18T14:26:52Z</updated>
 <author><name>hombreimaginario</name></author>
+<entry>
+<title>Shadow Warrior DC 1.0: tested on every drive I could find</title>
+<link href="https://hombreimaginario.com/posts/shadow-warrior-dc-v1-0/"/>
+<id>https://hombreimaginario.com/posts/shadow-warrior-dc-v1-0/</id>
+<published>2026-12-18T12:00:00Z</published>
+<updated>2026-12-18T12:00:00Z</updated>
+<summary>Version 1.0 of the Dreamcast port is done: 64 test discs played on GDEMU, MODE, USB-GDROM, original GD-ROM drives and a DCHDMI kit, shorter loading times, and a builder to make your own disc from your copy of the game.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;Since the &lt;a href=&quot;https://hombreimaginario.com/posts/shadow-warrior-dc-real-drives/&quot;&gt;last post&lt;/a&gt;, the port has reached version 1.0. Getting there took 64 test discs since mid-October, each with a diagnostic twin that shows counters on screen: 128 builds in total. Testers played them on almost everything a Dreamcast can read from: GDEMU, MODE, USB-GDROM, original GD-ROM drives, and consoles with a DCHDMI kit.&lt;/p&gt;
+&lt;p&gt;Each device found something the others missed. Through a DCHDMI kit, the right channel clicked every 0.37 seconds: the sound chip reads one sample past the end of a looping buffer, and right after that buffer lay the music data. An original drive, which can take up to 2.7 seconds for a single read, broke the title music and froze the screen half a minute into the first level. The music now reads on its own, a little at a time, with four seconds of margin, so a slow drive doesn&#x27;t starve it.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-trolly-yard.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: an enemy in a hat and long coat walks down a brick corridor towards Lo Wang&#x27;s shotgun.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Loading times got the same treatment. At the start of a level, Lo Wang&#x27;s 120 or so sounds were read in the order of a table, jumping back and forth across 12 MB of the game file: about 11 seconds of seeking on a real drive. They&#x27;re now read in the order they sit on the disc, and while you&#x27;re still on the title menu. The game also goes ahead of the background loader when both need the drive, and the intro&#x27;s sounds are read before it starts, so Lo Wang no longer stops mid-animation.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-train.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: Lo Wang holds chopsticks as two grey monsters with glowing red eyes close in.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;As with Tiger Road for &lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-ss/&quot;&gt;Saturn&lt;/a&gt; and &lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-dc/&quot;&gt;Dreamcast&lt;/a&gt;, I can&#x27;t share the game&#x27;s data, so there&#x27;s a &lt;a href=&quot;https://hombreimaginario.com/build/shadow-warrior-dc/&quot;&gt;builder&lt;/a&gt; that makes the disc in your browser from your own copy of Shadow Warrior.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-cover-art.jpg&quot; alt=&quot;Shadow Warrior cover art: Lo Wang in a red and black illustration, the cover shown in the GDEMU menu.&quot; width=&quot;1440&quot; height=&quot;1440&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates!&lt;/p&gt;</content>
+</entry>
 <entry>
 <title>Cruis&#x27;n USA DC: one more lap</title>
 <link href="https://hombreimaginario.com/posts/cruisn-usa-dc-one-more-lap/"/>

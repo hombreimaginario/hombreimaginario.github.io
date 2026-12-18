@@ -1,0 +1,14 @@
+<p>Since the <a href="/posts/shadow-warrior-dc-real-drives/">last post</a>, the port has reached version 1.0. Getting there took 64 test discs since mid-October, each with a diagnostic twin that shows counters on screen: 128 builds in total. Testers played them on almost everything a Dreamcast can read from: GDEMU, MODE, USB-GDROM, original GD-ROM drives, and consoles with a DCHDMI kit.</p>
+<p>Each device found something the others missed. Through a DCHDMI kit, the right channel clicked every 0.37 seconds: the sound chip reads one sample past the end of a looping buffer, and right after that buffer lay the music data. An original drive, which can take up to 2.7 seconds for a single read, broke the title music and froze the screen half a minute into the first level. The music now reads on its own, a little at a time, with four seconds of margin, so a slow drive doesn't starve it.</p>
+<figure>
+  <img class="pixel" src="/img/2026/shadow-warrior-dc-trolly-yard.png" alt="Shadow Warrior on the Dreamcast: an enemy in a hat and long coat walks down a brick corridor towards Lo Wang's shotgun." width="960" height="720" loading="lazy">
+</figure>
+<p>Loading times got the same treatment. At the start of a level, Lo Wang's 120 or so sounds were read in the order of a table, jumping back and forth across 12 MB of the game file: about 11 seconds of seeking on a real drive. They're now read in the order they sit on the disc, and while you're still on the title menu. The game also goes ahead of the background loader when both need the drive, and the intro's sounds are read before it starts, so Lo Wang no longer stops mid-animation.</p>
+<figure>
+  <img class="pixel" src="/img/2026/shadow-warrior-dc-train.png" alt="Shadow Warrior on the Dreamcast: Lo Wang holds chopsticks as two grey monsters with glowing red eyes close in." width="960" height="720" loading="lazy">
+</figure>
+<p>As with Tiger Road for <a href="/build/tiger-road-ss/">Saturn</a> and <a href="/build/tiger-road-dc/">Dreamcast</a>, I can't share the game's data, so there's a <a href="/build/shadow-warrior-dc/">builder</a> that makes the disc in your browser from your own copy of Shadow Warrior.</p>
+<figure>
+  <img src="/img/2026/shadow-warrior-dc-cover-art.jpg" alt="Shadow Warrior cover art: Lo Wang in a red and black illustration, the cover shown in the GDEMU menu." width="1440" height="1440" loading="lazy">
+</figure>
+<p>You can follow me on <a href="https://x.com/hombreimagina">X</a> for more updates!</p>

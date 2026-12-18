@@ -152,6 +152,65 @@ def page(top, k, c, ver):
     return t.replace('</head>', CSS + '</head>') + body
 
 
+def _top_sw(root):
+    src = (root / 'projects/shadow-warrior/index.html').read_text()
+    return src[:src.index('</header>') + len('</header>')].replace('aria-current="page"', '')
+
+
+def page_sw(top, ver):
+    files = [('SW.GRP', 'Shadow Warrior'), ('SW.RTS', 'its sounds for multiplayer taunts'), ('WT.GRP', 'Wanton Destruction'),
+             ('dragon', 'the dragon folder: Twin Dragon'), ('music', 'the MUSIC folder: Track02.ogg to Track14.ogg')]
+    lis = ''.join(f'<li data-f="{k}"><span>{k if k not in ("dragon", "music") else k + "/"} <span class="opt">· {html.escape(d)}</span></span><span class="st opt">required</span></li>' for k, d in files)
+    stages = ''.join(f'<li><span class="t">{s}</span></li>' for s in ['Finding your game files', 'Converting the music', 'Building the menus and start screens', 'Writing the disc image'])
+    body = f'''
+<main id="main" class="bld" data-builder="sw" data-base="/build/shadow-warrior/">
+<a class="back" href="/projects/shadow-warrior/">← Shadow Warrior</a>
+<div class="bld-hero">
+<div>
+<p class="kicker">disc builder · v1.0</p>
+<h1>Build your own Shadow Warrior disc for the Dreamcast</h1>
+</div>
+<img src="/img/2026/shadow-warrior-dc-cover-art.jpg" alt="Shadow Warrior cover art: Lo Wang in a red and black illustration." width="1440" height="1440">
+</div>
+<p class="lead">I can't share the game's data, so there's no disc to download. This page builds the Dreamcast disc from your own copy of Shadow Warrior Classic Complete from GOG. Everything happens in your browser: your files are never uploaded anywhere.</p>
+<section class="step">
+<h2><span class="n">1</span> Choose your game folder</h2>
+<p>Pick the folder where GOG installed Shadow Warrior Classic Complete, or drop it here. The page looks for these files inside it:</p>
+<label class="drop">Drop your game folder here or <b>choose a folder</b><input id="game" type="file" webkitdirectory multiple><span class="names"></span></label>
+<ul class="files">{lis}</ul>
+<p class="note">If you have another version of the game (Steam, for example), tell me on <a href="https://x.com/hombreimagina">X</a> and I'll look into supporting it.</p>
+<p class="msg"></p>
+</section>
+<section class="step later off">
+<h2><span class="n">2</span> Format</h2>
+<p><b>CDI</b>: for GDEMU, MODE and other drive emulators, or to burn to a CD-R on consoles that can read them. It also plays in Flycast.</p>
+</section>
+<section class="step later off">
+<h2><span class="n">3</span> Build</h2>
+<p class="note">Your browser converts the soundtrack to the Dreamcast's sound format and writes a 740 MB disc image. It takes a few minutes and needs quite a lot of memory: be patient and keep this tab open.</p>
+<button class="btn" id="build" disabled data-label="Build disc image">Build disc image</button>
+<div class="run" hidden><div class="bar"><span></span></div><ul class="stages">{stages}</ul></div>
+<div class="dl" hidden><a href="#">Download</a><p class="note">A .zip with the CDI.</p></div>
+</section>
+<section class="faq">
+<h3 style="font-size:17px">Questions</h3>
+<div><h3>Where do I get the game?</h3><p>Shadow Warrior Classic Complete is sold on GOG. It includes the original game and both expansions.</p></div>
+<div><h3>What do I need to play it?</h3><p>A Dreamcast with GDEMU, MODE or another drive emulator, or a console that reads CD-Rs. It also works in Flycast.</p></div>
+<div><h3>Which browsers work?</h3><p>Recent versions of Chrome, Edge, Firefox and Safari on a computer. The disc takes one or two GB of memory while it's being built.</p></div>
+<div><h3>Credits</h3><p>The start-up screen illustrations and the cover shown in the GDEMU menu are from the Shadow Warrior wiki.</p></div>
+<div><h3>Something went wrong</h3><p>If a file isn't found or doesn't match, it's probably from another version of the game. Tell me on <a href="https://x.com/hombreimagina">X</a> which one you have.</p></div>
+</section>
+</main>
+<script type="module" src="/build/shadow-warrior/page.js?v={ver}"></script>
+</div>
+</body>
+</html>
+'''
+    t = top.replace('<title>Shadow Warrior: 30th Anniversary Edition · hombreimaginario</title>', '<title>Disc builder · Shadow Warrior DC · hombreimaginario</title>')
+    t = t.replace('https://hombreimaginario.com/projects/shadow-warrior/', 'https://hombreimaginario.com/build/shadow-warrior-dc/')
+    return t.replace('</head>', CSS + '</head>') + body
+
+
 def main(root):
     top = _top(root)
     ver = hashlib.sha1((root / 'build/tiger-road/page.js').read_bytes() + (root / 'build/tiger-road/engine.js').read_bytes()).hexdigest()[:8]
@@ -159,3 +218,8 @@ def main(root):
         d = root / 'build' / f'tiger-road-{k}'
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(page(top, k, c, ver))
+    if (root / 'build/shadow-warrior/page.js').exists():
+        ver = hashlib.sha1((root / 'build/shadow-warrior/page.js').read_bytes() + (root / 'build/shadow-warrior/engine.js').read_bytes()).hexdigest()[:8]
+        d = root / 'build' / 'shadow-warrior-dc'
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(page_sw(_top_sw(root), ver))

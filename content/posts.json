@@ -234,5 +234,18 @@
     "project": "cruisn-usa",
     "cover": "/img/2026/cruisn-usa-dc-ferrari-redwood-forest.png",
     "cover_alt": "Cruis'n USA on the Dreamcast: a turquoise Ferrari races through Redwood Forest as a red car flips over a blue one ahead."
+  },
+  {
+    "slug": "shadow-warrior-dc-v1-0",
+    "date": "2026-12-18",
+    "title": "Shadow Warrior DC 1.0: tested on every drive I could find",
+    "summary": "Version 1.0 of the Dreamcast port is done: 64 test discs played on GDEMU, MODE, USB-GDROM, original GD-ROM drives and a DCHDMI kit, shorter loading times, and a builder to make your own disc from your copy of the game.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "shadow-warrior",
+    "cover": "/img/2026/shadow-warrior-dc-skyline.png",
+    "cover_pixel": true,
+    "cover_alt": "Shadow Warrior on the Dreamcast: an explosion bursts across a metal room as an enemy in a black hat stands by a large door, Lo Wang holding a minigun."
   }
 ]
