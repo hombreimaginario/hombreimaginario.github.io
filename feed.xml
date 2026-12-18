@@ -5,7 +5,7 @@
 <link href="https://hombreimaginario.com/feed.xml" rel="self"/>
 <link href="https://hombreimaginario.com/"/>
 <id>https://hombreimaginario.com/</id>
-<updated>2026-12-18T14:35:04Z</updated>
+<updated>2026-12-18T20:34:23Z</updated>
 <author><name>hombreimaginario</name></author>
 <entry>
 <title>Shadow Warrior DC 1.0: tested on every drive I could find</title>
@@ -14,7 +14,7 @@
 <published>2026-12-18T12:00:00Z</published>
 <updated>2026-12-18T12:00:00Z</updated>
 <summary>Version 1.0 of the Dreamcast port is done: 64 test discs played on GDEMU, MODE, USB-GDROM, original GD-ROM drives and a DCHDMI kit, shorter loading times, and a builder to make your own disc from your copy of the game.</summary><category term="dreamcast"/>
-<content type="html">&lt;p&gt;Since the &lt;a href=&quot;https://hombreimaginario.com/posts/shadow-warrior-dc-real-drives/&quot;&gt;last post&lt;/a&gt;, the port has reached version 1.0. Getting there took 64 test discs since mid-October, each with a diagnostic twin that shows counters on screen: 128 builds in total. Testers played them on almost everything a Dreamcast can read from: GDEMU, MODE, USB-GDROM, original GD-ROM drives, and consoles with a DCHDMI kit.&lt;/p&gt;
+<content type="html">&lt;p&gt;Since the &lt;a href=&quot;https://hombreimaginario.com/posts/shadow-warrior-dc-real-drives/&quot;&gt;last post&lt;/a&gt;, &lt;em&gt;Shadow Warrior: 30th Anniversary Edition&lt;/em&gt; has reached version 1.0. Getting there took 64 test discs since mid-October, each with a diagnostic twin that shows counters on screen: 128 builds in total. Testers played them on almost everything a Dreamcast can read from: GDEMU, MODE, USB-GDROM, original GD-ROM drives, and consoles with a DCHDMI kit.&lt;/p&gt;
 &lt;p&gt;Each device found something the others missed. Through a DCHDMI kit, the right channel clicked every 0.37 seconds: the sound chip reads one sample past the end of a looping buffer, and right after that buffer lay the music data. An original drive, which can take up to 2.7 seconds for a single read, broke the title music and froze the screen half a minute into the first level. The music now reads on its own, a little at a time, with four seconds of margin, so a slow drive doesn&#x27;t starve it.&lt;/p&gt;
 &lt;figure&gt;
   &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-trolly-yard.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: an enemy in a hat and long coat walks down a brick corridor towards Lo Wang&#x27;s shotgun.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
@@ -24,6 +24,9 @@
   &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-train.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: Lo Wang holds chopsticks as two grey monsters with glowing red eyes close in.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;As with Tiger Road for &lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-ss/&quot;&gt;Saturn&lt;/a&gt; and &lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-dc/&quot;&gt;Dreamcast&lt;/a&gt;, I can&#x27;t share the game&#x27;s data, so there&#x27;s a &lt;a href=&quot;https://hombreimaginario.com/build/shadow-warrior-dc/&quot;&gt;builder&lt;/a&gt; that makes the disc in your browser from your own copy of Shadow Warrior.&lt;/p&gt;
+&lt;div class=&quot;status&quot;&gt;
+  &lt;p&gt;This is a non-commercial port based on the source code released by 3D Realms under the GNU General Public License.&lt;/p&gt;
+&lt;/div&gt;
 &lt;figure&gt;
   &lt;img src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-cover-art.jpg&quot; alt=&quot;Shadow Warrior cover art: Lo Wang in a red and black illustration, the cover shown in the GDEMU menu.&quot; width=&quot;720&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
 &lt;/figure&gt;

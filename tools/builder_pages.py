@@ -168,11 +168,12 @@ def page_sw(top, ver):
 <div class="bld-hero">
 <div>
 <p class="kicker">disc builder · v1.0</p>
-<h1>Build your own Shadow Warrior disc for the Dreamcast</h1>
+<h1>Build your own Shadow Warrior: 30th Anniversary Edition disc for the Dreamcast</h1>
 </div>
 <img src="/img/2026/shadow-warrior-dc-cover-art.jpg" alt="Shadow Warrior cover art: Lo Wang in a red and black illustration." width="720" height="720">
 </div>
 <p class="lead">I can't share the game's data, so there's no disc to download. This page builds the Dreamcast disc from your own copy of Shadow Warrior Classic Complete from GOG. Everything happens in your browser: your files are never uploaded anywhere.</p>
+<p>This is a non-commercial port based on the source code released by 3D Realms under the GNU General Public License.</p>
 <section class="step">
 <h2><span class="n">1</span> Choose your game folder</h2>
 <p>Pick the folder where GOG installed Shadow Warrior Classic Complete, or drop it here. The page looks for these files inside it:</p>
