@@ -332,7 +332,7 @@ def project_card(pr, posts, heading="h2", link_title=True):
         status_cls = "st-" + pl["status"].replace(" ", "-")
         rows.append(f'<li><span class="pn"><a href="/archive/#{pl["platform"]}">{PLATFORMS[pl["platform"]]}</a></span>'
                     f'<span class="sep" aria-hidden="true"> – </span>'
-                    f'<span class="st {status_cls}">{e(pl["status"])}</span>'
+                    f'<span class="stc"><span class="st {status_cls}">{e(pl["status"])}</span></span>'
                     f'<span class="pl">{links}</span></li>')
     img = ""
     if pr.get("image"):
