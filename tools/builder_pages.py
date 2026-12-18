@@ -158,7 +158,7 @@ def _top_sw(root):
 
 
 def page_sw(top, ver):
-    files = [('SW.GRP', 'Shadow Warrior'), ('SW.RTS', 'its sounds for multiplayer taunts'), ('WT.GRP', 'Wanton Destruction'),
+    files = [('SW.GRP', 'Shadow Warrior'), ('WT.GRP', 'Wanton Destruction'),
              ('dragon', 'the dragon folder: Twin Dragon'), ('music', 'the MUSIC folder: Track02.ogg to Track14.ogg')]
     lis = ''.join(f'<li data-f="{k}"><span>{k if k not in ("dragon", "music") else k + "/"} <span class="opt">· {html.escape(d)}</span></span><span class="st opt">required</span></li>' for k, d in files)
     stages = ''.join(f'<li><span class="t">{s}</span></li>' for s in ['Finding your game files', 'Converting the music', 'Building the menus and start screens', 'Writing the disc image'])
