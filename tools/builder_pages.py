@@ -64,9 +64,9 @@ CFG = {
                after='A .zip with the folder for your GDEMU SD card: disc.gdi and its tracks.',
                play='A Dreamcast with a GDEMU or another drive emulator that loads GDI images, or Flycast. It can\'t be burned to a CD-R.',
                credits='The cover shown in the GDEMU menu uses artwork by Capcom, taken from the Capcom wiki.'),
-    'ng': dict(console='Neo Geo', thing='ROM', sets='arcade sets', jp='Japanese text and logo', img='/img/2026/tiger-road-ng-level1-jump.png', w=320, h=224, pixel=True, kicker='ROM builder',
+    'ng': dict(console='Neo Geo', thing='ROM', sets='arcade sets', jp='Japanese text and logo', img='/img/2026/tiger-road-ng-level2-standing.png', w=256, h=224, pixel=True, kicker='ROM builder',
                h1='Build your own Tiger Road ROM for the Neo Geo', what='the Neo Geo cartridge ROM',
-               alt='Tiger Road on the Neo Geo with the bezel on: the hero jumps between stone pillars at two monks with knives.',
+               alt='Tiger Road on the Neo Geo: the hero ducks behind a pillar in a two-storey purple hall while guards close in.',
                fmt=('<p>Choose the one for your flash cart or emulator:</p><div class="fmts">'
                     '<label><input type="radio" name="format" value="neo" checked> <span><b>.neo</b>: NeoSD, MiSTer and emulators that read .neo files.</span></label>'
                     '<label><input type="radio" name="format" value="darksoft"> <span><b>Darksoft</b>: a folder to copy to the SD card.</span></label>'
@@ -79,8 +79,8 @@ CFG = {
                play='A Neo Geo MVS or AES with a NeoSD, Darksoft or BackBit flash cart, or the Neo Geo core of MiSTer. The settings are in the BIOS soft DIP menu on the MVS and in the options menu after the title screen on the AES.',
                mem='The ROM takes a few hundred MB of memory while it\'s being built.',
                credits='The bezel artwork is by Capcom, taken from the Capcom wiki.'),
-    'ngcd': dict(console='Neo Geo CD', jp='Japanese text and logo', img='/img/2026/tiger-road-ng-intro-japanese.png', w=320, h=224, pixel=True,
-               alt='Tiger Road on the Neo Geo CD in Japanese, with the bezel on: the master speaks to the hero in front of the temple.',
+    'ngcd': dict(console='Neo Geo CD', jp='Japanese text and logo', img='/img/2026/tiger-road-ng-level2-standing.png', w=256, h=224, pixel=True,
+               alt='Tiger Road on the Neo Geo CD: the hero ducks behind a pillar in a two-storey purple hall while guards close in.',
                fmt=('<b>ISO + WAV with a CUE file</b>: for the Neo CD SD Loader, for burning a CD-R, and for emulators that load CUE files. '
                     'Two CUE files are included: the normal one, with the 2-second gaps between audio tracks that a burned disc needs, and one without them '
                     'for the SD Loader or for converting to CHD (MAME).'),
