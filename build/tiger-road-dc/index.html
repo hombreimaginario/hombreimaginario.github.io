@@ -26,6 +26,9 @@
 .bld { display:flex; flex-direction:column; gap:32px; }
 .bld-hero { display:grid; grid-template-columns:1fr; gap:20px; }
 .bld-hero img { width:100%; height:auto; border:1px solid var(--line); }
+.bld-hero img.pixel { image-rendering:pixelated; }
+.fmts { display:flex; flex-direction:column; gap:8px; }
+.fmts label { display:flex; gap:10px; align-items:baseline; font-size:15px; cursor:pointer; }
 .bld h1 { font-size:28px; line-height:1.2; margin:0; color:var(--ink); font-weight:600; }
 .bld .kicker { font-family:var(--mono); font-size:13px; color:var(--muted); margin:0 0 6px; }
 .bld p { margin:0; color:var(--text); }
@@ -106,7 +109,7 @@
 <section class="step later off">
 <h2><span class="n">3</span> Build</h2>
 <p class="note">The music on the disc is played from CD audio tracks. They can't be shared either, so your browser recreates them by emulating the arcade's two YM2203 sound chips, channel by channel, and mixing them in stereo. This takes two or three minutes on a recent computer: keep this tab open.</p>
-<button class="btn" id="build" disabled>Build disc image</button>
+<button class="btn" id="build" disabled data-label="Build disc image">Build disc image</button>
 <div class="run" hidden><div class="bar"><span></span></div><ul class="stages"><li><span class="t">Checking your ROM files</span></li><li><span class="t">Building the program and the texts</span></li><li><span class="t">Generating music tracks</span></li><li><span class="t">Writing the disc image</span></li></ul></div>
 <div class="dl" hidden><a href="#">Download</a><p class="note">A .zip with the folder for your GDEMU SD card: disc.gdi and its tracks.</p></div>
 </section>
@@ -119,7 +122,7 @@
 <div><h3>Something went wrong</h3><p>If a file isn't found, it's probably from another version of the game or a different MAME set. Tell me on <a href="https://x.com/hombreimagina">X</a> which one you have.</p></div>
 </section>
 </main>
-<script type="module" src="/build/tiger-road/page.js?v=4d58814e"></script>
+<script type="module" src="/build/tiger-road/page.js?v=87aa85f1"></script>
 </div>
 </body>
 </html>

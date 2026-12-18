@@ -10,6 +10,9 @@ CSS = """
 .bld { display:flex; flex-direction:column; gap:32px; }
 .bld-hero { display:grid; grid-template-columns:1fr; gap:20px; }
 .bld-hero img { width:100%; height:auto; border:1px solid var(--line); }
+.bld-hero img.pixel { image-rendering:pixelated; }
+.fmts { display:flex; flex-direction:column; gap:8px; }
+.fmts label { display:flex; gap:10px; align-items:baseline; font-size:15px; cursor:pointer; }
 .bld h1 { font-size:28px; line-height:1.2; margin:0; color:var(--ink); font-weight:600; }
 .bld .kicker { font-family:var(--mono); font-size:13px; color:var(--muted); margin:0 0 6px; }
 .bld p { margin:0; color:var(--text); }
@@ -61,6 +64,33 @@ CFG = {
                after='A .zip with the folder for your GDEMU SD card: disc.gdi and its tracks.',
                play='A Dreamcast with a GDEMU or another drive emulator that loads GDI images, or Flycast. It can\'t be burned to a CD-R.',
                credits='The cover shown in the GDEMU menu uses artwork by Capcom, taken from the Capcom wiki.'),
+    'ng': dict(console='Neo Geo', thing='ROM', sets='arcade sets', jp='Japanese text and logo', img='/img/2026/tiger-road-ng-level1-jump.png', w=320, h=224, pixel=True, kicker='ROM builder',
+               h1='Build your own Tiger Road ROM for the Neo Geo', what='the Neo Geo cartridge ROM',
+               alt='Tiger Road on the Neo Geo with the bezel on: the hero jumps between stone pillars at two monks with knives.',
+               fmt=('<p>Choose the one for your flash cart or emulator:</p><div class="fmts">'
+                    '<label><input type="radio" name="format" value="neo" checked> <span><b>.neo</b>: NeoSD, MiSTer and emulators that read .neo files.</span></label>'
+                    '<label><input type="radio" name="format" value="darksoft"> <span><b>Darksoft</b>: a folder to copy to the SD card.</span></label>'
+                    '<label><input type="radio" name="format" value="backbit"> <span><b>BackBit</b>: a folder to copy to the SD card of the BackBit Platinum.</span></label></div>'),
+               note=("Part of the cartridge music is played from recordings, because the Neo Geo's sound chip has four FM channels and the arcade "
+                     "uses six. Those recordings can't be shared either, so your browser makes them by emulating the arcade's sound chips. "
+                     "It takes a minute or less on a recent computer: be patient and keep this tab open."),
+               btn='Build ROM', stages=['Checking your ROM files', 'Building the program and the graphics', 'Recording the music parts', 'Writing the files'],
+               after='A .zip with the ROM in the format you chose.',
+               play='A Neo Geo MVS or AES with a NeoSD, Darksoft or BackBit flash cart, or the Neo Geo core of MiSTer. The settings are in the BIOS soft DIP menu on the MVS and in the options menu after the title screen on the AES.',
+               mem='The ROM takes a few hundred MB of memory while it\'s being built.',
+               credits='The bezel artwork is by Capcom, taken from the Capcom wiki.'),
+    'ngcd': dict(console='Neo Geo CD', jp='Japanese text and logo', img='/img/2026/tiger-road-ng-intro-japanese.png', w=320, h=224, pixel=True,
+               alt='Tiger Road on the Neo Geo CD in Japanese, with the bezel on: the master speaks to the hero in front of the temple.',
+               fmt=('<b>ISO + WAV with a CUE file</b>: for the Neo CD SD Loader, for burning a CD-R, and for emulators that load CUE files. '
+                    'Two CUE files are included: the normal one, with the 2-second gaps between audio tracks that a burned disc needs, and one without them '
+                    'for the SD Loader or for converting to CHD (MAME).'),
+               note=("The music on the disc is played from CD audio tracks in a new stereo mix. They can't be shared either, so your browser recreates them by "
+                     "emulating the arcade's two YM2203 sound chips, channel by channel. This is the slow part: it takes about four or five minutes on a recent "
+                     "computer. Be patient and keep this tab open."),
+               stages=['Checking your ROM files', 'Building the program and the graphics', 'Generating music tracks', 'Writing the disc image'],
+               after='A .zip with the ISO, the 32 music tracks as WAV files and the two CUE files.',
+               play='A Neo Geo CD (or CDZ) with the Neo CD SD Loader, or a modded console that runs CD-Rs. It also works in emulators that load CUE files with WAV tracks; for MAME, convert it to CHD with chdman using the CUE file without gaps.',
+               credits='The bezel artwork is by Capcom, taken from the Capcom wiki.'),
 }
 
 
@@ -76,30 +106,30 @@ def page(top, k, c, ver):
 <a class="back" href="/projects/tiger-road/">← Tiger Road</a>
 <div class="bld-hero">
 <div>
-<p class="kicker">disc builder · V1.2</p>
-<h1>Build your own Tiger Road disc for the {c["console"]}</h1>
+<p class="kicker">{c.get("kicker", "disc builder")} · V1.2</p>
+<h1>{c.get("h1", f'Build your own Tiger Road disc for the {c["console"]}')}</h1>
 </div>
-<img src="{c["img"]}" alt="{c["alt"]}" width="{c["w"]}" height="{c["h"]}">
+<img{' class="pixel"' if c.get("pixel") else ""} src="{c["img"]}" alt="{c["alt"]}" width="{c["w"]}" height="{c["h"]}">
 </div>
-<p class="lead">I can't share Capcom's ROMs, so there's no disc to download. This page builds the {c["console"]} disc image from the arcade ROM sets you own. Everything happens in your browser: your files are never uploaded anywhere.</p>
+<p class="lead">I can't share Capcom's ROMs, so there's no {c.get("thing", "disc")} to download. This page builds {c.get("what", f'the {c["console"]} disc image')} from the {c.get("sets", "arcade ROM sets")} you own. Everything happens in your browser: your files are never uploaded anywhere.</p>
 <section class="step">
 <h2><span class="n">1</span> Add your arcade ROMs</h2>
 <p>Both MAME ROM sets are needed, as .zip files: split (two files) or merged (toramich inside tigeroad.zip). Every file is checked against its expected checksum.</p>
 <label class="drop">Drop your ROM files here or <b>choose files</b><input id="roms" type="file" accept=".zip" multiple><span class="names"></span></label>
 <ul class="files">
 <li data-set="us"><span>tigeroad.zip <span class="opt">· Tiger Road, World/US</span></span><span class="st opt">required</span></li>
-<li data-set="jp"><span>toramich.zip <span class="opt">· Tora-he no Michi, Japan: Japanese text, logo and voices</span></span><span class="st opt">required</span></li>
+<li data-set="jp"><span>toramich.zip <span class="opt">· Tora-he no Michi, Japan: {c.get("jp", "Japanese text, logo and voices")}</span></span><span class="st opt">required</span></li>
 </ul>
 <p class="msg"></p>
 </section>
 <section class="step later off">
 <h2><span class="n">2</span> Format</h2>
-<p>{c["fmt"]}</p>
+{c["fmt"] if c["fmt"].startswith("<") and not c["fmt"].startswith("<b>") else f'<p>{c["fmt"]}</p>'}
 </section>
 <section class="step later off">
 <h2><span class="n">3</span> Build</h2>
-<p class="note">The music on the disc is played from CD audio tracks. They can't be shared either, so your browser recreates them by emulating the arcade's two YM2203 sound chips, channel by channel, and mixing them in stereo. This takes two or three minutes on a recent computer: keep this tab open.</p>
-<button class="btn" id="build" disabled>Build disc image</button>
+<p class="note">{c.get("note", "The music on the disc is played from CD audio tracks. They can't be shared either, so your browser recreates them by emulating the arcade's two YM2203 sound chips, channel by channel, and mixing them in stereo. This takes two or three minutes on a recent computer: keep this tab open.")}</p>
+<button class="btn" id="build" disabled data-label="{c.get("btn", "Build disc image")}">{c.get("btn", "Build disc image")}</button>
 <div class="run" hidden><div class="bar"><span></span></div><ul class="stages">{stages}</ul></div>
 <div class="dl" hidden><a href="#">Download</a><p class="note">{c["after"]}</p></div>
 </section>
@@ -107,7 +137,7 @@ def page(top, k, c, ver):
 <h3 style="font-size:17px">Questions</h3>
 <div><h3>Where do I get the ROMs?</h3><p>From your own arcade board or a set you legally own. I can't help with that.</p></div>
 <div><h3>What do I need to play it?</h3><p>{c["play"]}</p></div>
-<div><h3>Which browsers work?</h3><p>Recent versions of Chrome, Edge, Firefox and Safari on a computer. The disc takes a few hundred MB of memory while it's being built.</p></div>
+<div><h3>Which browsers work?</h3><p>Recent versions of Chrome, Edge, Firefox and Safari on a computer. {c.get("mem", "The disc takes a few hundred MB of memory while it's being built.")}</p></div>
 <div><h3>Credits</h3><p>{c["credits"]}</p></div>
 <div><h3>Something went wrong</h3><p>If a file isn't found, it's probably from another version of the game or a different MAME set. Tell me on <a href="https://x.com/hombreimagina">X</a> which one you have.</p></div>
 </section>
@@ -117,7 +147,7 @@ def page(top, k, c, ver):
 </body>
 </html>
 '''
-    t = top.replace('<title>Tiger Road · hombreimaginario</title>', f'<title>Disc builder · Tiger Road {c["console"]} · hombreimaginario</title>')
+    t = top.replace('<title>Tiger Road · hombreimaginario</title>', f'<title>{c.get("kicker", "disc builder").capitalize()} · Tiger Road {c["console"]} · hombreimaginario</title>')
     t = t.replace('https://hombreimaginario.com/projects/tiger-road/', f'https://hombreimaginario.com/build/tiger-road-{k}/')
     return t.replace('</head>', CSS + '</head>') + body
 

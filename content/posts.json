@@ -211,6 +211,19 @@
     "cover_alt": "Shadow Warrior on the Dreamcast: Lo Wang fires two Uzis down a dark grey corridor, with a lit window and red panels on the left."
   },
   {
+    "slug": "tiger-road-ng-out-now",
+    "date": "2026-12-08",
+    "title": "Tiger Road for Neo Geo is out now!",
+    "summary": "The Neo Geo port of Tiger Road reaches V1.2, like the others: three languages, bezels for the wide screen, settings in the BIOS menu or in-game, and a Neo Geo CD version with the music in stereo. Build your own from your arcade ROMs.",
+    "platforms": [
+      "neo-geo"
+    ],
+    "project": "tiger-road",
+    "cover": "/img/2026/tiger-road-ng-level4-standing.png",
+    "cover_pixel": true,
+    "cover_alt": "Tiger Road on the Neo Geo: the hero leaps at a flying enemy in a stone hall with a demon statue, while two guards with axes wait below."
+  },
+  {
     "slug": "cruisn-usa-dc-one-more-lap",
     "date": "2026-12-11",
     "title": "Cruis'n USA DC: one more lap",

@@ -5,7 +5,7 @@
 <link href="https://hombreimaginario.com/feed.xml" rel="self"/>
 <link href="https://hombreimaginario.com/"/>
 <id>https://hombreimaginario.com/</id>
-<updated>2026-12-11T22:40:39Z</updated>
+<updated>2026-12-18T11:48:34Z</updated>
 <author><name>hombreimaginario</name></author>
 <entry>
 <title>Cruis&#x27;n USA DC: one more lap</title>
@@ -29,6 +29,30 @@
 &lt;figure&gt;
   &lt;img src=&quot;https://hombreimaginario.com/img/2026/cruisn-usa-dc-ferrari-chicago.png&quot; alt=&quot;Cruis&#x27;n USA on the Dreamcast: the hidden turquoise Ferrari races past a factory with a smoking chimney on the Chicago stage.&quot; width=&quot;640&quot; height=&quot;480&quot; loading=&quot;lazy&quot;&gt;
 &lt;/figure&gt;
+&lt;p&gt;You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates!&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tiger Road for Neo Geo is out now!</title>
+<link href="https://hombreimaginario.com/posts/tiger-road-ng-out-now/"/>
+<id>https://hombreimaginario.com/posts/tiger-road-ng-out-now/</id>
+<published>2026-12-08T12:00:00Z</published>
+<updated>2026-12-08T12:00:00Z</updated>
+<summary>The Neo Geo port of Tiger Road reaches V1.2, like the others: three languages, bezels for the wide screen, settings in the BIOS menu or in-game, and a Neo Geo CD version with the music in stereo. Build your own from your arcade ROMs.</summary><category term="neo-geo"/>
+<content type="html">&lt;p&gt;Two months after &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-ng-day-one/&quot;&gt;day one&lt;/a&gt;, the Neo Geo port of Tiger Road is finished, and it reaches V1.2 at the same time as the others. It grew up alongside the &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-v1-2/&quot;&gt;Mega Drive&lt;/a&gt;, &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-saturn-dreamcast-out-now/&quot;&gt;Saturn and Dreamcast&lt;/a&gt; versions: whatever one of them fixed or added usually reached the others within days, and testers playing all four kept me busy.&lt;/p&gt;
+&lt;p&gt;The game now starts the way a console version should: a warning screen, then the demo, and PRESS START takes you to the title. On the AES and the Neo Geo CD you can pause with START. On the MVS there&#x27;s no pause, as in every game in the catalogue. The demo plays its music, the 1UP and 2UP labels are gone (it&#x27;s a one-player game after all) and the boss titles are centred. It has been played on a real MVS with a BackBit cart and tested with 30 different BIOS versions in MAME.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ng-level2-standing.png&quot; alt=&quot;Tiger Road on the Neo Geo: the hero ducks behind a pillar in a two-storey purple hall while guards with swords and axes close in.&quot; width=&quot;256&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;Settings depend on the system. On the MVS they live in the BIOS soft DIP menu: coins, lives, bonus life, difficulty, language, bezel and continue. On the AES and the Neo Geo CD, a menu after the title screen lets you choose difficulty, language and bezel. There&#x27;s also an invincible mode for the curious: hold A and B when you press START on the title screen &lt;em&gt;(yeah baby!)&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;The Neo Geo has no 256-pixel mode, so the game sits in the middle of its 320-pixel screen with black bands on both sides. You can now fill them with a bezel based on Capcom&#x27;s artwork, with a soft shadow next to the game. Turn it on in the DIP menu or the options, or press D at any moment while you play!&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ng-level1-jump.png&quot; alt=&quot;Tiger Road on the Neo Geo with the bezel on: the hero jumps between stone pillars at two monks with knives, framed by illustrated side bands.&quot; width=&quot;320&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;As in the other versions, the Japanese texts and the Tora-he no Michi logo are back, the typos in the original English are fixed, and there&#x27;s a brand-new Spanish translation. The Neo Geo CD version goes one step further with the music! It plays from CD audio tracks in a new stereo mix, with each FM channel recorded on its own and placed left, right or centre.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ng-intro-japanese.png&quot; alt=&quot;Tiger Road on the Neo Geo in Japanese, with the bezel on: the master speaks to the hero in front of the temple, in a dialogue box with Japanese text.&quot; width=&quot;320&quot; height=&quot;224&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;As with the Saturn and Dreamcast versions, I can&#x27;t share the game with Capcom&#x27;s data inside, so you can build it in your browser from your own arcade ROMs: there&#x27;s a &lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-ng/&quot;&gt;builder for the cartridge&lt;/a&gt; (.neo, Darksoft and BackBit) and another &lt;a href=&quot;https://hombreimaginario.com/build/tiger-road-ngcd/&quot;&gt;for the Neo Geo CD&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;You can follow me on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt; for more updates!&lt;/p&gt;</content>
 </entry>
 <entry>
