@@ -355,7 +355,14 @@ def project_card(pr, posts, heading="h2", link_title=True):
 </article>"""
 
 
+def latest_post(pr, posts):
+    """Fecha de la última entrada del proyecto (los proyectos sin entradas, al final)."""
+    return max((p["date_obj"] for p in posts if p.get("project") == pr["slug"]), default=None)
+
+
 def build_projects(projects, posts):
+    # orden automático: primero el proyecto con la entrada más reciente
+    projects = sorted(projects, key=lambda pr: (latest_post(pr, posts) is not None, latest_post(pr, posts) or 0), reverse=True)
     cards = "\n".join(project_card(pr, posts) for pr in projects)
     body = f"""{header(current="projects")}
 <main id="main" style="display:flex;flex-direction:column;gap:48px">

@@ -15,17 +15,36 @@
       {
         "platform": "neo-geo",
         "status": "released",
-        "links": []
+        "links": [
+          {
+            "label": "build your ROM",
+            "url": "/build/tiger-road-ng/"
+          },
+          {
+            "label": "build your Neo Geo CD disc",
+            "url": "/build/tiger-road-ngcd/"
+          }
+        ]
       },
       {
         "platform": "saturn",
         "status": "released",
-        "links": []
+        "links": [
+          {
+            "label": "build your disc",
+            "url": "/build/tiger-road-ss/"
+          }
+        ]
       },
       {
         "platform": "dreamcast",
         "status": "released",
-        "links": []
+        "links": [
+          {
+            "label": "build your disc",
+            "url": "/build/tiger-road-dc/"
+          }
+        ]
       }
     ]
   },
@@ -55,7 +74,12 @@
       {
         "platform": "dreamcast",
         "status": "released",
-        "links": []
+        "links": [
+          {
+            "label": "build your disc",
+            "url": "/build/shadow-warrior-dc/"
+          }
+        ]
       }
     ]
   },
