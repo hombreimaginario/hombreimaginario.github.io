@@ -170,7 +170,7 @@ def page_sw(top, ver):
 <p class="kicker">disc builder · v1.0</p>
 <h1>Build your own Shadow Warrior disc for the Dreamcast</h1>
 </div>
-<img src="/img/2026/shadow-warrior-dc-cover-art.jpg" alt="Shadow Warrior cover art: Lo Wang in a red and black illustration." width="1440" height="1440">
+<img src="/img/2026/shadow-warrior-dc-cover-art.jpg" alt="Shadow Warrior cover art: Lo Wang in a red and black illustration." width="720" height="720">
 </div>
 <p class="lead">I can't share the game's data, so there's no disc to download. This page builds the Dreamcast disc from your own copy of Shadow Warrior Classic Complete from GOG. Everything happens in your browser: your files are never uploaded anywhere.</p>
 <section class="step">
