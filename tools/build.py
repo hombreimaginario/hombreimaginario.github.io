@@ -204,6 +204,7 @@ def page(title, body, description=SITE_DESC, canonical="/", og_image=None, scrip
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={asset_version('assets/css/style.css')}">
 <script>document.documentElement.className += ' js';</script>{script}{extra_head}
+<script data-goatcounter="https://hombreimaginario.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
