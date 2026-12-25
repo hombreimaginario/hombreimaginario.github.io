@@ -108,19 +108,25 @@ def url(p):
     return f"/posts/{p['slug']}/"
 
 
+def post_projects(p):
+    """A post's "project" may be one slug or a list of slugs (a post shared by several projects)."""
+    pj = p.get("project")
+    return [pj] if isinstance(pj, str) and pj else list(pj or [])
+
+
 def tags_links(p):
     """Tags for a post page: each platform links to the archive filtered by it."""
     parts = [f'<a href="/archive/#{e(x)}">{e(x)}</a>' for x in p["platforms"]]
-    if p.get("project"):
-        tag = "#" + e(p["project"])
-        parts.append(f'<a href="{project_url(p["project"])}">{tag}</a>' if p["project"] in PROJECT_SLUGS else tag)
+    for pj in post_projects(p):
+        tag = "#" + e(pj)
+        parts.append(f'<a href="{project_url(pj)}">{tag}</a>' if pj in PROJECT_SLUGS else tag)
     return " · ".join(parts)
 
 
 def tags_line(p):
     parts = list(p["platforms"])
-    if p.get("project"):
-        parts.append("#" + p["project"])
+    for pj in post_projects(p):
+        parts.append("#" + pj)
     return " · ".join(e(x) for x in parts)
 
 
@@ -323,7 +329,7 @@ def build_post(p, newer, older):
 
 
 def project_card(pr, posts, heading="h2", link_title=True):
-    n = sum(1 for p in posts if p.get("project") == pr["slug"])
+    n = sum(1 for p in posts if pr["slug"] in post_projects(p))
     title = e(pr["name"])
     if link_title:
         title = f'<a href="{project_url(pr["slug"])}">{title}</a>'
@@ -358,7 +364,7 @@ def project_card(pr, posts, heading="h2", link_title=True):
 
 def latest_post(pr, posts):
     """Fecha de la última entrada del proyecto (los proyectos sin entradas, al final)."""
-    return max((p["date_obj"] for p in posts if p.get("project") == pr["slug"]), default=None)
+    return max((p["date_obj"] for p in posts if pr["slug"] in post_projects(p)), default=None)
 
 
 def build_projects(projects, posts):
@@ -382,7 +388,7 @@ def build_projects(projects, posts):
 
 
 def build_project(pr, posts):
-    mine = [p for p in posts if p.get("project") == pr["slug"]]
+    mine = [p for p in posts if pr["slug"] in post_projects(p)]
     rows = "\n".join(
         f'<li><a href="{url(p)}"><span class="d">{p["date"]}</span>'
         f'<span class="t">{e(p["title"])}</span>'
