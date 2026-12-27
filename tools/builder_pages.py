@@ -142,7 +142,7 @@ def page(top, k, c, ver):
 <div><h3>Something went wrong</h3><p>If a file isn't found, it's probably from another version of the game or a different MAME set. Tell me on <a href="https://x.com/hombreimagina">X</a> which one you have.</p></div>
 </section>
 </main>
-<script type="module" src="/build/tiger-road/page.js?v={ver}"></script>
+<script type="module" src="/build/tiger-road/{"page-ng.js" if k in ("ng", "ngcd") else "page.js"}?v={ver}"></script>
 </div>
 </body>
 </html>
@@ -272,8 +272,10 @@ def page_cru(top, ver):
 
 def main(root):
     top = _top(root)
-    ver = hashlib.sha1((root / 'build/tiger-road/page.js').read_bytes() + (root / 'build/tiger-road/engine.js').read_bytes()).hexdigest()[:8]
+    tr = root / 'build/tiger-road'
+    vers = {js: hashlib.sha1((tr / f'page{js}.js').read_bytes() + (tr / f'engine{js}.js').read_bytes()).hexdigest()[:8] for js in ('', '-ng')}
     for k, c in CFG.items():
+        ver = vers['-ng' if k in ('ng', 'ngcd') else '']
         d = root / 'build' / f'tiger-road-{k}'
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(page(top, k, c, ver))
