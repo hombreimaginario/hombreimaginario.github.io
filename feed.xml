@@ -5,7 +5,7 @@
 <link href="https://hombreimaginario.com/feed.xml" rel="self"/>
 <link href="https://hombreimaginario.com/"/>
 <id>https://hombreimaginario.com/</id>
-<updated>2026-12-27T20:24:13Z</updated>
+<updated>2026-12-27T20:34:10Z</updated>
 <author><name>hombreimaginario</name></author>
 <entry>
 <title>Cruis&#x27;n USA: Arcade Edition for Dreamcast is out now</title>
@@ -14,7 +14,7 @@
 <published>2026-12-27T12:00:00Z</published>
 <updated>2026-12-27T12:00:00Z</updated>
 <summary>The arcade original, not the N64 version, ready to race on the Dreamcast: every hidden track and car from the start, a rescued turquoise Ferrari, an options menu saved to the VMU and a builder to make your own disc from your arcade ROM.</summary><category term="dreamcast"/>
-<content type="html">&lt;p&gt;&lt;em&gt;Cruis&#x27;n USA: Arcade Edition&lt;/em&gt; for Dreamcast is out now! The last few weeks have been all testing, on every device I could get their hands on. I knew the port was finished, or very nearly, and that made it all the more frustrating: every new bit of polish or every fix seemed to break something else. In the end it took almost another month of work.&lt;/p&gt;
+<content type="html">&lt;p&gt;&lt;em&gt;Cruis&#x27;n USA: Arcade Edition&lt;/em&gt; for Dreamcast is out now! The last few weeks have been all testing, on every device I could get my hands on. I knew the port was finished, or very nearly, and that made it all the more frustrating: every new bit of polish or every fix seemed to break something else. In the end it took almost another month of work.&lt;/p&gt;
 &lt;p&gt;These are the key points of the project:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;It&#x27;s not a port of the N64 version. It comes from the original arcade, revision L4.1, starting from its released code.&lt;/li&gt;
