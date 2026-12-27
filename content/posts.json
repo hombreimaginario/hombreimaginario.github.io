@@ -247,5 +247,17 @@
     "cover": "/img/2026/shadow-warrior-dc-skyline.png",
     "cover_pixel": true,
     "cover_alt": "Shadow Warrior on the Dreamcast: an explosion bursts across a metal room as an enemy in a black hat stands by a large door, Lo Wang holding a minigun."
+  },
+  {
+    "slug": "cruisn-usa-dc-arcade-edition-out-now",
+    "date": "2026-12-27",
+    "title": "Cruis'n USA: Arcade Edition for Dreamcast is out now",
+    "summary": "The arcade original, not the N64 version, ready to race on the Dreamcast: every hidden track and car from the start, a rescued turquoise Ferrari, an options menu saved to the VMU and a builder to make your own disc from your arcade ROM.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": "cruisn-usa",
+    "cover": "/img/2026/cruisn-usa-dc-jeep-start.png",
+    "cover_alt": "Cruis'n USA on the Dreamcast: a green jeep on the starting grid under the READY sign, with the flag girl holding a chequered flag on the left."
   }
 ]

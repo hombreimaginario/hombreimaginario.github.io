@@ -58,8 +58,13 @@
     "platforms": [
       {
         "platform": "dreamcast",
-        "status": "in progress",
-        "links": []
+        "status": "released",
+        "links": [
+          {
+            "label": "build your disc",
+            "url": "/build/cruisn-usa-dc/"
+          }
+        ]
       }
     ]
   },

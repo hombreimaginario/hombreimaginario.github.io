@@ -212,6 +212,64 @@ def page_sw(top, ver):
     return t.replace('</head>', CSS + '</head>') + body
 
 
+def _top_cru(root):
+    src = (root / 'projects/cruisn-usa/index.html').read_text()
+    return src[:src.index('</header>') + len('</header>')].replace('aria-current="page"', '')
+
+
+def page_cru(top, ver):
+    stages = ''.join(f'<li><span class="t">{s}</span></li>' for s in ['Checking your ROM files', 'Downloading the disc template', 'Writing the disc image'])
+    body = f'''
+<main id="main" class="bld" data-builder="cru" data-base="/build/cruisn-usa/">
+<a class="back" href="/projects/cruisn-usa/">← Cruis'n USA: Arcade Edition</a>
+<div class="bld-hero">
+<div>
+<p class="kicker">disc builder · V1.2</p>
+<h1>Build your own Cruis'n USA: Arcade Edition disc for the Dreamcast</h1>
+</div>
+<img src="/img/2026/cruisn-usa-dc-cover-art.jpg" alt="Cruis'n USA: Arcade Edition cover art: a silver sports car and a red Ferrari race along a canyon road under the Cruis'n USA logo." width="720" height="720">
+</div>
+<p class="lead">I can't share Midway's ROMs, so there's no disc to download. This page builds the Dreamcast disc image from the arcade ROM set you own. Everything happens in your browser: your files are never uploaded anywhere.</p>
+<p class="lead">This is a non-commercial port based on the source code of version 4.1 of the original arcade, and it is not licensed by or affiliated with Midway.</p>
+<section class="step">
+<h2><span class="n">1</span> Add your arcade ROMs</h2>
+<p>The MAME ROM set of revision L4.1 is needed, as a .zip file. Every file is checked against its expected checksum.</p>
+<label class="drop">Drop your ROM files here or <b>choose files</b><input id="roms" type="file" accept=".zip" multiple><span class="names"></span></label>
+<ul class="files">
+<li><span>crusnusa.zip <span class="opt">· Cruis'n USA, revision L4.1</span></span><span class="st opt">required</span></li>
+</ul>
+<p class="msg"></p>
+</section>
+<section class="step later off">
+<h2><span class="n">2</span> Format</h2>
+<p><b>CDI</b>: for GDEMU, MODE and other drive emulators, or to burn to a CD-R on consoles that can read them. It also plays in Flycast.</p>
+</section>
+<section class="step later off">
+<h2><span class="n">3</span> Build</h2>
+<p class="note">The game's program and sound are made from the arcade ROMs, so they can't be shared either. Your browser downloads them in a 60 MB template that only your ROM files can unlock, and writes a 740 MB disc image. It takes a minute or less, but needs quite a lot of memory: keep this tab open.</p>
+<button class="btn" id="build" disabled data-label="Build disc image">Build disc image</button>
+<div class="run" hidden><div class="bar"><span></span></div><ul class="stages">{stages}</ul></div>
+<div class="dl" hidden><a href="#">Download</a><p class="note">A .zip with the CDI.</p></div>
+</section>
+<section class="faq">
+<h3 style="font-size:17px">Questions</h3>
+<div><h3>Where do I get the ROMs?</h3><p>From your own arcade board or a set you legally own. I can't help with that.</p></div>
+<div><h3>What do I need to play it?</h3><p>A Dreamcast with GDEMU, MODE or another drive emulator, or a console that reads CD-Rs. It also works in Flycast.</p></div>
+<div><h3>Which browsers work?</h3><p>Recent versions of Chrome, Edge, Firefox and Safari on a computer. The disc takes one or two GB of memory while it's being built.</p></div>
+<div><h3>Credits</h3><p>The GDEMU cover is by <a href="https://x.com/zanac_dx">Zanac DX</a>.</p></div>
+<div><h3>Something went wrong</h3><p>If a file isn't found, it's probably from another revision of the game or a different MAME set. Tell me on <a href="https://x.com/hombreimagina">X</a> which one you have.</p></div>
+</section>
+</main>
+<script type="module" src="/build/cruisn-usa/page.js?v={ver}"></script>
+</div>
+</body>
+</html>
+'''
+    t = top.replace('<title>Cruis&#x27;n USA: Arcade Edition · hombreimaginario</title>', '<title>Disc builder · Cruis&#x27;n USA DC · hombreimaginario</title>')
+    t = t.replace('https://hombreimaginario.com/projects/cruisn-usa/', 'https://hombreimaginario.com/build/cruisn-usa-dc/')
+    return t.replace('</head>', CSS + '</head>') + body
+
+
 def main(root):
     top = _top(root)
     ver = hashlib.sha1((root / 'build/tiger-road/page.js').read_bytes() + (root / 'build/tiger-road/engine.js').read_bytes()).hexdigest()[:8]
@@ -224,3 +282,8 @@ def main(root):
         d = root / 'build' / 'shadow-warrior-dc'
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(page_sw(_top_sw(root), ver))
+    if (root / 'build/cruisn-usa/page.js').exists():
+        ver = hashlib.sha1((root / 'build/cruisn-usa/page.js').read_bytes() + (root / 'build/cruisn-usa/engine.js').read_bytes()).hexdigest()[:8]
+        d = root / 'build' / 'cruisn-usa-dc'
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(page_cru(_top_cru(root), ver))
