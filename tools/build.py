@@ -343,7 +343,7 @@ def project_card(pr, posts, heading="h2", link_title=True):
                     f'<span class="pl">{links}</span></li>')
     img = ""
     if pr.get("image"):
-        img = f'<img class="project-img" src="{e(pr["image"])}" alt="{e(pr.get("image_alt", ""))}" loading="lazy">'
+        img = f'<img class="project-img{" pixel" if pr.get("image_pixel") else ""}" src="{e(pr["image"])}" alt="{e(pr.get("image_alt", ""))}" loading="lazy">'
         if link_title:
             img = f'<a href="{project_url(pr["slug"])}" tabindex="-1" aria-hidden="true">{img}</a>'
     posts_link = ""
