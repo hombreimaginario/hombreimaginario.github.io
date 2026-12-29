@@ -5,7 +5,7 @@
 <link href="https://hombreimaginario.com/feed.xml" rel="self"/>
 <link href="https://hombreimaginario.com/"/>
 <id>https://hombreimaginario.com/</id>
-<updated>2026-12-29T09:00:44Z</updated>
+<updated>2026-12-29T09:11:48Z</updated>
 <author><name>hombreimaginario</name></author>
 <entry>
 <title>Heretic and Hexen are coming to the Dreamcast, renewed</title>
@@ -14,7 +14,7 @@
 <published>2026-12-29T12:00:00Z</published>
 <updated>2026-12-29T12:00:00Z</updated>
 <summary>I&#x27;ve started porting Heretic and Hexen to the Dreamcast from Raven&#x27;s source code, with every expansion on each disc, including the 2025 episodes, and a few improvements of my own.</summary><category term="dreamcast"/>
-<content type="html">&lt;p&gt;After buying &lt;em&gt;Heretic + Hexen&lt;/em&gt; on Steam, I wanted to port both games to the Dreamcast from the source code Raven released, and to fit each game&#x27;s expansions into its port. That includes the new ones published in 2025, which are far more ambitious and heavier than the original episodes.&lt;/p&gt;
+<content type="html">&lt;p&gt;After recently buying &lt;em&gt;Heretic + Hexen&lt;/em&gt; on Steam, I wanted to port both games to the Dreamcast from the source code Raven released, and to fit each game&#x27;s expansions into its port. That includes the new ones published in 2025, which are far more ambitious and heavier than the original episodes.&lt;/p&gt;
 &lt;p&gt;What encouraged me was that &lt;em&gt;Heretic&lt;/em&gt; never came out on consoles, and &lt;em&gt;Hexen&lt;/em&gt; did, on Saturn, PlayStation and N64, but with some cuts. There are no complete homebrew ports of either game on the Dreamcast either. So my goal is a complete, finished port that runs smoothly, with all the content included and a few tweaks and improvements of my own.&lt;/p&gt;
 &lt;figure&gt;
   &lt;img src=&quot;https://hombreimaginario.com/img/2026/heretic-dc-faith-renewed-maps.png&quot; alt=&quot;Heretic on the Dreamcast: nine views of the Faith Renewed maps, from stone courtyards and wooden halls to red chambers and lava floors.&quot; width=&quot;1920&quot; height=&quot;1200&quot; loading=&quot;lazy&quot;&gt;
