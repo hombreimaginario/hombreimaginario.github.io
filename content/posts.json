@@ -259,5 +259,20 @@
     "project": "cruisn-usa",
     "cover": "/img/2026/cruisn-usa-dc-jeep-start.png",
     "cover_alt": "Cruis'n USA on the Dreamcast: a green jeep on the starting grid under the READY sign, with the flag girl holding a chequered flag on the left."
+  },
+  {
+    "slug": "heretic-hexen-coming-to-dreamcast",
+    "date": "2026-12-29",
+    "title": "Heretic and Hexen are coming to the Dreamcast, renewed",
+    "summary": "I've started porting Heretic and Hexen to the Dreamcast from Raven's source code, with every expansion on each disc, including the 2025 episodes, and a few improvements of my own.",
+    "platforms": [
+      "dreamcast"
+    ],
+    "project": [
+      "heretic",
+      "hexen"
+    ],
+    "cover": "/img/2026/heretic-hexen-dc-splash.jpg",
+    "cover_alt": "Heretic + Hexen artwork: on the left, a hooded sorcerer casts a spell among monsters; on the right, a barbarian with a shield and sword fights a dragon."
   }
 ]

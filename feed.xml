@@ -5,8 +5,30 @@
 <link href="https://hombreimaginario.com/feed.xml" rel="self"/>
 <link href="https://hombreimaginario.com/"/>
 <id>https://hombreimaginario.com/</id>
-<updated>2026-12-27T22:20:28Z</updated>
+<updated>2026-12-29T09:00:44Z</updated>
 <author><name>hombreimaginario</name></author>
+<entry>
+<title>Heretic and Hexen are coming to the Dreamcast, renewed</title>
+<link href="https://hombreimaginario.com/posts/heretic-hexen-coming-to-dreamcast/"/>
+<id>https://hombreimaginario.com/posts/heretic-hexen-coming-to-dreamcast/</id>
+<published>2026-12-29T12:00:00Z</published>
+<updated>2026-12-29T12:00:00Z</updated>
+<summary>I&#x27;ve started porting Heretic and Hexen to the Dreamcast from Raven&#x27;s source code, with every expansion on each disc, including the 2025 episodes, and a few improvements of my own.</summary><category term="dreamcast"/>
+<content type="html">&lt;p&gt;After buying &lt;em&gt;Heretic + Hexen&lt;/em&gt; on Steam, I wanted to port both games to the Dreamcast from the source code Raven released, and to fit each game&#x27;s expansions into its port. That includes the new ones published in 2025, which are far more ambitious and heavier than the original episodes.&lt;/p&gt;
+&lt;p&gt;What encouraged me was that &lt;em&gt;Heretic&lt;/em&gt; never came out on consoles, and &lt;em&gt;Hexen&lt;/em&gt; did, on Saturn, PlayStation and N64, but with some cuts. There are no complete homebrew ports of either game on the Dreamcast either. So my goal is a complete, finished port that runs smoothly, with all the content included and a few tweaks and improvements of my own.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://hombreimaginario.com/img/2026/heretic-dc-faith-renewed-maps.png&quot; alt=&quot;Heretic on the Dreamcast: nine views of the Faith Renewed maps, from stone courtyards and wooden halls to red chambers and lava floors.&quot; width=&quot;1920&quot; height=&quot;1200&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;I started working on &lt;em&gt;Heretic&lt;/em&gt; first, at the start of December. Its three demos now play tic for tic the same as Chocolate Heretic on PC, and the 48 maps of the original game and &lt;em&gt;Shadow of the Serpent Riders&lt;/em&gt; load and run at 30–35 fps. Sound effects play on the Dreamcast&#x27;s own sound chip, the music streams from the disc and saves go to the VMU. &lt;em&gt;Faith Renewed&lt;/em&gt;, the 2025 episode, and the Enhanced Maps are already under way: some of the new maps are far bigger than anything the original engine was meant to handle, and they also run at 30–35 fps.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/hexen-dc-axe.png&quot; alt=&quot;Hexen on the Dreamcast: the fighter&#x27;s axe, glowing blue, in a stone corridor lit by a torch.&quot; width=&quot;320&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;I started on &lt;em&gt;Hexen&lt;/em&gt; a week later, on the same base, and all the maps of &lt;em&gt;Hexen&lt;/em&gt;, &lt;em&gt;Deathkings of the Dark Citadel&lt;/em&gt; and the 2025 &lt;em&gt;Vestiges of Grandeur&lt;/em&gt; already load and draw, with an animated title screen and saves on the VMU. Both games are now on test discs with testers on real consoles, and the latest work is about loading times and reading the disc reliably on different drives.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/hexen-dc-vestiges-menu.png&quot; alt=&quot;Hexen on the Dreamcast: the Vestiges of Grandeur title menu, with New Game, Options, Game Files and Credits between two burning braziers.&quot; width=&quot;320&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;
+&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;Heretic&lt;/em&gt; and &lt;em&gt;Hexen&lt;/em&gt; running smoothly on the Dreamcast, with every episode and expansion on the disc, is a big goal personally. As a fan of the console and of the classic era of first-person shooters, that motivates me more than getting a game to run on seemingly impossible hardware just for the technical challenge. I can&#x27;t wait to play them from start to finish on the Dreamcast! With cheats, I have to admit! You can follow the progress on &lt;a href=&quot;https://x.com/hombreimagina&quot;&gt;X&lt;/a&gt;.&lt;/p&gt;</content>
+</entry>
 <entry>
 <title>Cruis&#x27;n USA: Arcade Edition for Dreamcast is out now</title>
 <link href="https://hombreimaginario.com/posts/cruisn-usa-dc-arcade-edition-out-now/"/>
@@ -461,22 +483,5 @@
   &lt;img src=&quot;https://hombreimaginario.com/img/2026/shadow-warrior-dc-ingame.png&quot; alt=&quot;Shadow Warrior on the Dreamcast: Lo Wang holds a katana in a wooden room, with the status bar showing health, armour, weapons, ammo, inventory and keys.&quot; width=&quot;960&quot; height=&quot;720&quot; loading=&quot;lazy&quot;&gt;
 &lt;/figure&gt;
 &lt;p&gt;The first playable build came together within a few hours of starting. A few days in, settings and saved games live on the VMU, compressed so a save fits in its few blocks; the VMU screen shows the title and the player&#x27;s stats; the Jump Pack rumbles on hits, heavy weapons and earthquakes; and an Options menu lets you switch on the PC cheat codes from the pad. Real hardware is already proving stricter than the emulators, with crashes from memory reads the SH-4 won&#x27;t tolerate.&lt;/p&gt;</content>
-</entry>
-<entry>
-<title>Tiger Road NG: day one</title>
-<link href="https://hombreimaginario.com/posts/tiger-road-ng-day-one/"/>
-<id>https://hombreimaginario.com/posts/tiger-road-ng-day-one/</id>
-<published>2026-10-04T12:00:00Z</published>
-<updated>2026-10-04T12:00:00Z</updated>
-<summary>A second Tiger Road port, this time to the Neo Geo: the same arcade code, with backgrounds rebuilt from sprites and the music adapted to a different sound chip.</summary><category term="neo-geo"/>
-<content type="html">&lt;p&gt;Practically at the same time as the &lt;a href=&quot;https://hombreimaginario.com/posts/tiger-road-md-day-one/&quot;&gt;Mega Drive port&lt;/a&gt;, I started a second one, this time to the Neo Geo. SNK&#x27;s hardware also pairs a 68000 with a Z80 for sound, so the same binary-port approach applies, and much of the groundwork from the Mega Drive version (tools, documentation, notes on the arcade code) could be reused from the start.&lt;/p&gt;
-&lt;p&gt;The big difference is video: the Neo Geo has no tile-based background layers, only sprites and a fixed text layer, so the arcade&#x27;s scrolling backgrounds have to be rebuilt out of sprites. Within a few hours the original program was booting through to the title screen and the attract demo, with the arcade&#x27;s colours mapped to the Neo Geo palette and the picture matching the arcade. Unlike the Mega Drive, though, the Neo Geo has no 256-pixel-wide mode: its screen is 320 pixels wide, so for now, until I find an alternative (if there is one), the game runs with black bars on both sides.&lt;/p&gt;
-&lt;figure&gt;
-  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ng-day-one-03.png&quot; alt=&quot;Tiger Road on the Neo Geo: the hero faces a hopping jiangshi vampire in front of a pile of skulls and a giant skull.&quot; width=&quot;960&quot; height=&quot;672&quot; loading=&quot;lazy&quot;&gt;
-&lt;/figure&gt;
-&lt;p&gt;Sound took a different path. The arcade&#x27;s original Z80 program runs on the Neo Geo&#x27;s own Z80, with a driver that translates its output for the YM2610. The catch is that the arcade board has two YM2203 chips, six FM channels in total, while the YM2610 only has four, and squeezing the music into four channels meant losing parts of it, the bass among them. The answer was a mixed approach: some parts of the arcade music recorded as ADPCM-B samples and triggered in time with the rest. And since the port is meant for both MVS cabinets and AES home consoles, those first days also covered coins and DIP switches for the former, and free play with a difficulty menu for the latter.&lt;/p&gt;
-&lt;figure&gt;
-  &lt;img class=&quot;pixel&quot; src=&quot;https://hombreimaginario.com/img/2026/tiger-road-ng-day-one-02.png&quot; alt=&quot;Tiger Road on the Neo Geo: the hero, wielding an axe, flies upwards past green dragons in a cloud-patterned stage.&quot; width=&quot;960&quot; height=&quot;672&quot; loading=&quot;lazy&quot;&gt;
-&lt;/figure&gt;</content>
 </entry>
 </feed>
